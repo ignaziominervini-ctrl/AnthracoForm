@@ -11,6 +11,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231d1f1b'/%3E%3Cg%20stroke='%239a9d8c'%20stroke-width='1.2'%20fill='none'%3E%3Cpath%20d='M8%201L12%2031'/%3E%3Cpath%20d='M17.5%201L17%2031'/%3E%3Cpath%20d='M27%201L22.5%2031'/%3E%3C/g%3E%3Cg%20fill='%23fff'%3E%3Ccircle%20cx='4'%20cy='7'%20r='2.4'/%3E%3Ccircle%20cx='6.5'%20cy='19'%20r='2.9'/%3E%3Ccircle%20cx='4.5'%20cy='27'%20r='1.7'/%3E%3Ccircle%20cx='12.5'%20cy='6'%20r='1.8'/%3E%3Ccircle%20cx='13'%20cy='15'%20r='2.7'/%3E%3Ccircle%20cx='14.5'%20cy='25.5'%20r='2.1'/%3E%3Ccircle%20cx='22.5'%20cy='5'%20r='2.6'/%3E%3Ccircle%20cx='21'%20cy='15.5'%20r='1.7'/%3E%3Ccircle%20cx='20'%20cy='23.5'%20r='2.6'/%3E%3Ccircle%20cx='28'%20cy='13'%20r='2'/%3E%3Ccircle%20cx='27'%20cy='25'%20r='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <!-- ============================================================
      REGIONAL MODULE DATA — the only part that differs between the
      regional modules (Saharo-Sindian, Eastern Mediterranean): everything outside this block
@@ -18,7 +19,7 @@
      ============================================================ -->
 <title>AnthracoForm – Saharo-Sindian (Sindh)</title>
 <script>
-// AnthracoForm – Saharo-Sindian (Sindh) module, v1.5 (version history: CHANGELOG.md)
+// AnthracoForm – Saharo-Sindian (Sindh) module, v1.6 (version history: CHANGELOG.md)
 const REGION={
   name:'Saharo-Sindian (Sindh)',
   woodType:'a', // wood type of a new record: 'a' angiosperm, 'g' gymnosperm
@@ -167,9 +168,11 @@ const KEY_DEF={
   --bg:#f4f2ea;--s1:#ffffff;--s2:#edece1;--s3:#e2e0d1;
   --border:#c7c4b2;--border2:#dcdacb;
   --text:#3f463b;--text-b:#20241c;--text-d:#8a8878;
+  --sel-bg:#a6dcbf;--sel-br:#1f7d4d;--sel-tx:#0f5230;
   --acc:#3f9d6f;--acc-bg:rgba(63,157,111,.13);--acc-br:rgba(63,157,111,.4);
   --red:#c0392b;--red-bg:rgba(192,57,43,.10);--red-br:rgba(192,57,43,.32);
   --blue:#3d78b5;--blue-bg:rgba(61,120,181,.10);--blue-br:rgba(61,120,181,.32);
+  --purple:#7b52ab;--purple-bg:rgba(123,82,171,.10);--purple-br:rgba(123,82,171,.32);
   --green:#2f6d38;--green-b:#3a7d44;
   --orange:#b5761f;--orange-bg:rgba(181,118,31,.12);--orange-br:rgba(181,118,31,.35);
   --font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
@@ -178,7 +181,8 @@ const KEY_DEF={
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.8px;min-height:100vh;}
 
 /* HEADER */
-header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:200;}
+header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;}
+#sticky-top{position:sticky;top:0;z-index:200;}
 .h-title{font-family:var(--mono);font-size:18.2px;font-weight:600;color:var(--acc);letter-spacing:.04em;min-width:0;text-align:center;}
 .h-keys{display:flex;gap:14px;font-size:14px;color:var(--text-d);}
 .h-keys kbd{background:var(--s2);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-family:var(--mono);font-size:14px;color:var(--text-b);}
@@ -204,7 +208,7 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 .h-btn-del:hover{background:var(--red);color:#fff;}
 .rep-body{display:flex;flex-direction:column;gap:8px;}
 .rep-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--border2);border-radius:6px;cursor:pointer;background:var(--s1);}
-.rep-opt:has(input:checked){border-color:var(--acc-br);background:var(--acc-bg);}
+.rep-opt:has(input:checked){border-color:var(--sel-br);background:var(--sel-bg);}
 .rep-opt input[type=radio]{margin-top:4px;accent-color:var(--acc);}
 .rep-opt span{flex:1;font-size:15.4px;}
 .rep-opt small{color:var(--text-d);font-family:var(--mono);font-size:13px;}
@@ -212,8 +216,14 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 .rep-hint{font-size:13px;color:var(--text-d);line-height:1.4;}
 .h-btn-help{padding:4px 10px;border-radius:4px;border:1px solid var(--border2);cursor:pointer;font-family:var(--mono);font-size:14px;font-weight:600;background:var(--s2);color:var(--text-d);white-space:nowrap;}
 .h-btn-help.on{background:#fff8e6;border-color:#e6c96b;color:#7a4f00;}
-#help-tip{position:fixed;z-index:9999;max-width:340px;padding:8px 11px;border-radius:6px;background:#20241c;color:#f4f2ea;font-family:var(--font);font-size:14px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s;}
-#help-tip.show{opacity:.96;}
+#help-tip{position:fixed;z-index:9999;max-width:370px;padding:10px 13px 11px;border-radius:10px;background:#fffdf7;color:#2a2e25;border:1px solid #ddd6c0;border-left:5px solid #7a8a5a;font-family:var(--font);font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(30,34,20,.18),0 1px 3px rgba(30,34,20,.12);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s;}
+#help-tip.show{opacity:1;transform:none;}
+#help-tip.sec-trv{border-left-color:#b5651d;}#help-tip.sec-tan{border-left-color:#3d7a8c;}#help-tip.sec-rad{border-left-color:#7a5c99;}
+#help-tip .ht-head{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+#help-tip .ht-code{font-weight:700;font-size:12px;letter-spacing:.3px;background:#2a2e25;color:#fffdf7;border-radius:5px;padding:1px 7px;}
+#help-tip .ht-sec{font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#6b6f60;}
+#help-tip .ht-title{font-weight:600;font-size:14px;line-height:1.3;margin-bottom:4px;color:#1d2118;}
+#help-tip .ht-body{color:#3b4033;}
 
 
 /* FILE BAR */
@@ -244,17 +254,18 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 /* CF BUTTON */
 .btn-cf{padding:4px 6px;width:auto;border-radius:4px;border:1px solid var(--border);background:var(--s2);color:var(--text-d);font-family:var(--mono);font-size:15.4px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .12s;flex-shrink:0;}
 .btn-cf:hover{border-color:var(--acc-br);color:var(--acc);}
-.btn-cf.on{background:var(--acc-bg);border-color:var(--acc-br);color:var(--acc);}
+.btn-cf.on{background:var(--sel-bg);border-color:var(--sel-br);color:var(--sel-tx);font-weight:700;}
 
 /* LOCK */
 .lock-bar{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .lock-lbl{font-size:11.9px;font-family:var(--mono);color:var(--text-d);letter-spacing:.08em;margin-right:2px;}
 .lock-item{display:flex;align-items:center;gap:3px;padding:2px 7px;border-radius:3px;border:1px solid var(--border2);background:var(--s2);cursor:pointer;user-select:none;transition:all .15s;}
 .lock-item:hover{border-color:var(--acc-br);}
-.lock-item.on{background:var(--acc-bg);border-color:var(--acc-br);}
+.lock-item.on{background:var(--sel-bg);border-color:var(--sel-br);}
 .lock-item input{width:11px;height:11px;accent-color:var(--acc);cursor:pointer;pointer-events:none;}
 .lock-item span{font-size:12.6px;font-family:var(--mono);color:var(--text-d);}
-.lock-item.on span{color:var(--acc);}
+.lock-item.on span{color:var(--sel-tx);font-weight:700;}
+.lock-item.on input,.ditem.on input{accent-color:var(--sel-tx);}
 
 /* GRID META */
 .meta-r1{display:grid;grid-template-columns:70px 77px 112px 77px 77px 105px auto;gap:6px;align-items:end;}
@@ -264,13 +275,14 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 .det-area .meta-r2>.fg:first-child{grid-column:1/-1;}
 .det-area .sat-panel{padding:7px 9px 8px;}
 .meta-r3{display:flex;gap:6px 18px;align-items:flex-end;margin-top:6px;flex-wrap:wrap;}
+.pill-block{display:flex;gap:18px;align-items:flex-end;}
 
 /* PILL TOGGLE */
 .pill-group{display:flex;gap:3px;align-items:center;}
 .pill-lbl{font-size:12.6px;color:var(--text-d);font-family:var(--mono);letter-spacing:.04em;margin-right:4px;white-space:nowrap;}
 .pill-opt{padding:3px 9px;border-radius:3px;border:1px solid var(--border2);background:var(--s2);color:var(--text-d);font-family:var(--mono);font-size:14px;font-weight:600;cursor:pointer;user-select:none;transition:all .12s;white-space:nowrap;}
 .pill-opt:hover{border-color:var(--acc-br);color:var(--text-b);}
-.pill-opt.on{background:var(--acc-bg);border-color:var(--acc-br);color:var(--acc);}
+.pill-opt.on{background:var(--sel-bg);border-color:var(--sel-br);color:var(--sel-tx);font-weight:700;}
 
 
 /* MAIN */
@@ -295,7 +307,8 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 
 .ditem{display:flex;align-items:flex-start;gap:5px;padding:3px 5px;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:background .1s;}
 .ditem:hover{background:var(--s2);}
-.ditem.on{background:var(--acc-bg);border-color:var(--acc-br);}
+.ditem.on{background:var(--sel-bg);border-color:var(--sel-br);}
+.ditem.on .dcode{color:var(--sel-tx);}
 .ditem input[type=checkbox]{width:12px;height:12px;accent-color:var(--acc);cursor:pointer;flex-shrink:0;margin-top:1px;}
 .dcode{font-family:var(--mono);font-size:13.3px;font-weight:600;color:var(--acc);width:34px;flex-shrink:0;}
 .dlabel{font-size:15.4px;color:var(--text);line-height:1.35;}
@@ -312,7 +325,8 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 .ditem.diag .ddiag{opacity:1;background:#b07800;border-color:#b07800;color:#fff;}
 .ditem.diag{box-shadow:inset 3px 0 0 #b07800;}
 .ditem.diag .dlabel{font-weight:700;}
-.card.sec-card{transition:border-color .15s,box-shadow .15s;}
+.card.sec-card{transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column;}
+.sec-card .dlist{flex:1 1 0;min-height:490px;max-height:none;}
 .main.iawa-abs-mode .card.sec-card{border-color:var(--red-br);box-shadow:0 0 0 1px var(--red-br);}
 .card.sec-card.sec-off .dlist{opacity:.5;}
 .iawa-mode-bar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:0 0 6px;font-family:var(--mono);font-size:14px;color:var(--text-d);}
@@ -350,6 +364,8 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 .vitem:hover{background:var(--s2);}
 .vitem.on{background:var(--blue-bg);border-color:var(--blue-br);}
 .vitem input{accent-color:var(--blue);width:12px;height:12px;}
+#view-photo-list .vitem.on{background:var(--purple-bg);border-color:var(--purple-br);}
+#view-photo-list .vitem input{accent-color:var(--purple);}
 .vlabel{font-size:15.4px;color:var(--text);}
 
 /* N_IAWA */
@@ -414,7 +430,7 @@ textarea{resize:vertical;}
 .sp-curve .sp-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12.6px;color:var(--text-d);}
 .sp-row{display:grid;grid-template-columns:59px 31px 39px 1fr 90px;align-items:center;gap:5px;padding:2px 4px;border-radius:4px;border-left:3px solid transparent;}
 .sp-row.sp-cols{padding:0 4px;font-size:11.2px;color:var(--text-d);text-transform:uppercase;letter-spacing:.04em;}
-.sp-row.on{background:var(--acc-bg);border-left-color:var(--acc);}
+.sp-row.on{background:var(--sel-bg);border-left-color:var(--sel-br);}
 .sp-ch{font-weight:700;font-size:12.6px;text-align:center;border-radius:3px;padding:1px 0;}
 .sp-ch.hflf{background:#e3eefb;color:#2f6db5;}.sp-ch.ds{background:#efe7fb;color:#7b4bb7;}.sp-ch.hc{background:#fdeedc;color:#b8641a;}
 .sp-n{text-align:right;color:var(--text-b);font-weight:600;}
@@ -502,7 +518,7 @@ textarea{resize:vertical;}
 /* ============================================================
    MAIN TAB BAR (Form / Lookup / Key)
    ============================================================ */
-.main-tabs{background:var(--s1);border-bottom:1px solid var(--border2);padding:0 14px;display:flex;gap:2px;flex-shrink:0;position:sticky;top:0;z-index:90;}
+.main-tabs{background:var(--s1);border-bottom:1px solid var(--border2);padding:0 14px;display:flex;gap:2px;flex-shrink:0;}
 .main-tab{padding:9px 22px;font-family:var(--mono);font-size:16.8px;font-weight:600;color:var(--text-d);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .15s;letter-spacing:.03em;display:flex;align-items:center;gap:6px;}
 .main-tab:hover{color:var(--text-b);}
 .main-tab.active{color:var(--acc);border-bottom-color:var(--acc);}
@@ -524,7 +540,7 @@ textarea{resize:vertical;}
 .lookup-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--s1);border:1px solid var(--border2);border-radius:7px;padding:8px 14px;}
 .lc-lbl{font-family:var(--mono);font-size:14px;color:var(--text-d);letter-spacing:.05em;text-transform:uppercase;}
 .lc-btn{padding:3px 10px;border-radius:4px;border:1px solid var(--border2);background:var(--s2);color:var(--text-d);font-family:var(--mono);font-size:14px;cursor:pointer;transition:all .12s;}
-.lc-btn.on{background:var(--acc-bg);border-color:var(--acc-br);color:var(--acc);}
+.lc-btn.on{background:var(--sel-bg);border-color:var(--sel-br);color:var(--sel-tx);font-weight:700;}
 .lc-btn:hover:not(.on){color:var(--text-b);}
 .lc-tip-wrap{position:relative;display:inline-block;}
 .lc-tip-wrap:hover .lc-tip{display:block;}
@@ -782,8 +798,11 @@ textarea{resize:vertical;}
 .cmp-col-a,.cmp-col-mid,.cmp-col-b{padding:2px 4px;}
 .cmp-col-mid{border-left:1px solid var(--border2);border-right:1px solid var(--border2);}
 #id_det::-webkit-inner-spin-button,#id_det::-webkit-outer-spin-button,
-#id_samp::-webkit-inner-spin-button,#id_samp::-webkit-outer-spin-button,
-#id_det,#id_samp{-moz-appearance:textfield;}
+#id_samp::-webkit-inner-spin-button,#id_samp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+#id_det,#id_samp{-moz-appearance:textfield;appearance:textfield;}
+/* QUICK / DEEP analysis level: view only, the CSV is the same */
+body.quick .deep-only{display:none !important;}
+body.quick #h-btn-level{background:#d9a21b;color:#1a1a1a;font-weight:700;}
 </style>
 </head>
 <body>
@@ -807,6 +826,7 @@ textarea{resize:vertical;}
     </div>
   </div>
 </div>
+<div id="sticky-top">
 <header>
 <div class="h-cases">
     <span class="h-cases-name">CASEs</span>
@@ -823,6 +843,8 @@ textarea{resize:vertical;}
     <span class="h-nav-info" id="h-nav-info">—</span>
     <button class="h-nav-btn" id="h-btn-next" onclick="nextRecord()" disabled title="Alt+→">→</button>
     <button class="h-nav-btn" id="h-btn-last" onclick="lastRecord()" disabled title="Last record">⇥</button>
+    <div class="h-sep"></div>
+    <button class="h-nav-btn" id="h-btn-level" onclick="toggleLevel()" title="Quick analysis: hides IAWA, photos and observed sections (Alt+Q)" style="width:auto;padding:0 8px;white-space:nowrap;font-size:12px;height:30px;">⚡ Quick</button>
     <div class="h-sep"></div>
     <span class="h-counter">Tot: <b id="h-record-count">0</b></span>
     <div class="h-sep"></div>
@@ -861,6 +883,7 @@ textarea{resize:vertical;}
   <button class="main-tab" data-tab="key" onclick="switchMainTab('key')">🗝 Dichotomous Key</button>
   <button class="main-tab" data-tab="compare" onclick="switchMainTab('compare')">🔬 Compare Taxa</button>
 </div>
+</div><!-- /sticky-top -->
 
 <div class="main-panel active" id="panel-form">
 <div class="wrap">
@@ -951,6 +974,7 @@ textarea{resize:vertical;}
         <div class="pill-opt" data-group="hflf" data-value="STR" onclick="setPill('hflf','STR')">STR</div>
         <div class="pill-opt" data-group="hflf" data-value="C14" onclick="setPill('hflf','C14')">C14</div>
       </div>
+      <div class="pill-block">
       <div class="pill-group">
         <span class="pill-lbl">FRACTION</span>
         <div class="pill-opt" data-group="fraction" data-value="gt4" onclick="setPill('fraction','gt4')">&gt;4</div>
@@ -964,6 +988,12 @@ textarea{resize:vertical;}
         <div class="pill-opt" data-group="fracture_type" data-value="cubical" onclick="setPill('fracture_type','cubical')">cubical</div>
         <div class="pill-opt" data-group="fracture_type" data-value="wedge shaped" onclick="setPill('fracture_type','wedge shaped')">wedge shaped</div>
         <div class="pill-opt" data-group="fracture_type" data-value="elongated" onclick="setPill('fracture_type','elongated')">elongated</div>
+      </div>
+      <div class="pill-group">
+        <span class="pill-lbl">FRAGILITY</span>
+        <div class="pill-opt" data-group="fragility" data-value="fragile" onclick="setPill('fragility','fragile')">fragile</div>
+        <div class="pill-opt" data-group="fragility" data-value="hard" onclick="setPill('fragility','hard')">hard</div>
+      </div>
       </div>
     </div>
     <div class="det-area"><div class="det-left">
@@ -1026,7 +1056,7 @@ textarea{resize:vertical;}
   </div>
 
   <!-- MAIN -->
-  <div class="iawa-mode-bar">
+  <div class="iawa-mode-bar deep-only">
     <span>IAWA features:</span>
     <div class="iawa-mode"><button class="p on" id="iawa-m-p" onclick="setIawaMode(1)" title="Click a feature to record it as present (1)">✓ Present</button><button class="a" id="iawa-m-a" onclick="setIawaMode(0)" title="Click a feature to record it as absent (0)">✗ Absent</button></div>
     <span>untouched = not assessed · click again to clear · <b style="color:#b07800">D</b> = diagnostic · <kbd>Alt+A</kbd> switch</span>
@@ -1039,43 +1069,43 @@ textarea{resize:vertical;}
       <div class="tlist">
         <div class="titem" id="twig-item" onclick="toggleMorpho('twig')">
           <input type="checkbox" id="morph_twig" style="accent-color:var(--acc);">
-          <span class="tlabel">twig</span><span class="dot dot-green" title="Green = twig"></span>
+          <span class="tlabel">twig</span>
         </div>
         <div class="titem" id="pith-item" onclick="toggleMorpho('pith')">
           <input type="checkbox" id="morph_pith" style="accent-color:var(--acc);">
-          <span class="tlabel">pith</span><span class="dot dot-brown" title="Brown = pith"></span>
+          <span class="tlabel">pith</span>
         </div>
         <div class="titem" id="bark-item" onclick="toggleMorpho('bark')">
           <input type="checkbox" id="morph_bark" style="accent-color:var(--acc);">
-          <span class="tlabel">bark</span><span class="dot dot-orange" title="Orange = bark"></span>
+          <span class="tlabel">bark</span>
         </div>
         <div class="titem" id="reaction_wood-item" onclick="toggleMorpho('reaction_wood')">
           <input type="checkbox" id="morph_reaction_wood" style="accent-color:var(--acc);">
-          <span class="tlabel">reaction wood</span><span class="dot dot-purple" title="Purple = reaction wood"></span>
+          <span class="tlabel">reaction wood</span>
         </div>
         <div class="titem" id="curv-item" onclick="toggleMorpho('curv')">
-          <input type="checkbox" id="morph_curv" style="accent-color:var(--blue);">
-          <span class="tlabel">curv</span><span class="dot dot-blue" title="Blue = ring curvature measurable for diameter estimate"></span>
+          <input type="checkbox" id="morph_curv" style="accent-color:var(--acc);">
+          <span class="tlabel">curv</span>
         </div>
       </div>
-      <div class="card-title" style="margin-top:10px;">Observed sections</div>
+      <div class="deep-only"><div class="card-title" style="margin-top:10px;">Observed sections</div>
       <div class="vgrid" id="view-list"></div>
-      <div class="card-title" style="margin-top:10px;">Photo status <span class="dot dot-yellow" style="margin-left:4px;"></span></div>
-      <div class="vgrid" id="view-photo-list"></div>
+      <div class="card-title" style="margin-top:10px;">Photo status</div>
+      <div class="vgrid" id="view-photo-list"></div></div>
     </div>
-    <div class="card sec-card" id="card-trv">
+    <div class="card sec-card deep-only" id="card-trv">
       <div class="sec-hdr trv-h">TRV <span><span id="trv-count">0</span><span class="sec-n-abs" id="trv-count-abs"></span></span></div>
       <div class="sec-tools"><button onclick="iawaRestAbsent('trv')" title="Record every untouched feature of this section as absent (0)">All others absent</button><button onclick="iawaClearSec('trv')" title="Clear the features of this section (not assessed)">Clear</button></div>
       <input class="search" placeholder="Filter TRV..." oninput="filterSection(this.value,'trv')">
       <div class="dlist" id="trv-list"></div>
     </div>
-    <div class="card sec-card" id="card-tan">
+    <div class="card sec-card deep-only" id="card-tan">
       <div class="sec-hdr tan-h">TAN <span><span id="tan-count">0</span><span class="sec-n-abs" id="tan-count-abs"></span></span></div>
       <div class="sec-tools"><button onclick="iawaRestAbsent('tan')" title="Record every untouched feature of this section as absent (0)">All others absent</button><button onclick="iawaClearSec('tan')" title="Clear the features of this section (not assessed)">Clear</button></div>
       <input class="search" placeholder="Filter TAN..." oninput="filterSection(this.value,'tan')">
       <div class="dlist" id="tan-list"></div>
     </div>
-    <div class="card sec-card" id="card-rad">
+    <div class="card sec-card deep-only" id="card-rad">
       <div class="sec-hdr rad-h">RAD <span><span id="rad-count">0</span><span class="sec-n-abs" id="rad-count-abs"></span></span></div>
       <div class="sec-tools"><button onclick="iawaRestAbsent('rad')" title="Record every untouched feature of this section as absent (0)">All others absent</button><button onclick="iawaClearSec('rad')" title="Clear the features of this section (not assessed)">Clear</button></div>
       <input class="search" placeholder="Filter RAD..." oninput="filterSection(this.value,'rad')">
@@ -1084,7 +1114,7 @@ textarea{resize:vertical;}
   </div>
 
   <!-- N_iawa -->
-  <div class="card">
+  <div class="card deep-only">
     <div class="card-title">N_iawa — IAWA codes present (✓) and absent (✗) <span style="text-transform:none;letter-spacing:0;font-weight:400">(click the features or type the numbers separated by a space, * after a number = diagnostic — Enter adds the ; and applies)</span></div>
     <div class="iawa-box" id="iawa-display" contenteditable="plaintext-only" spellcheck="false" data-ph="✓ present" title="Type the numbers of the features present separated by a space (1 4 6) and press Enter. Deleting a code clears the feature" onkeydown="iawaTypedKey(event,1)" onblur="iawaApplyTyped(1)"></div>
     <div class="iawa-box abs" id="iawa-display-abs" contenteditable="plaintext-only" spellcheck="false" data-ph="✗ absent" title="Type the numbers of the features absent separated by a space (1 4 6) and press Enter. Deleting a code clears the feature" onkeydown="iawaTypedKey(event,0)" onblur="iawaApplyTyped(0)"></div>
@@ -1092,7 +1122,7 @@ textarea{resize:vertical;}
   </div>
 
   <!-- FOTO -->
-  <div class="card">
+  <div class="card deep-only">
     <div class="card-title">📷 TRV - TAN - RAD <span style="text-transform:none;letter-spacing:0;font-weight:400">(SITE_SU_CHANNEL_SECTION_ID_n - e.g. MGL_SU11_HC_RAD_ID032_1)</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
       <div>
@@ -1276,14 +1306,16 @@ textarea{resize:vertical;}
       <label class="rep-opt"><input type="radio" name="rep-k" value="rec" id="rep-k-rec" checked> <span><b>This record</b><br><small id="rep-rec-lbl"></small></span></label>
       <label class="rep-opt"><input type="radio" name="rep-k" value="taxon" id="rep-k-taxon"> <span><b>All fragments of a taxon</b><br><select id="rep-taxon" onfocus="document.getElementById('rep-k-taxon').checked=true"></select></span></label>
       <label class="rep-opt"><input type="radio" name="rep-k" value="tipo" id="rep-k-tipo"> <span><b>All fragments of a provisional type</b><br><select id="rep-tipo" onfocus="document.getElementById('rep-k-tipo').checked=true"></select></span></label>
-      <div class="rep-hint">Taxon and type reports summarise the open file: sites, SU, channels, taphonomy, IAWA profile (share of fragments with each feature present), the list of fragments and all their photographs (from the photo folder, 12 per page after the first).</div>
+      <label class="rep-opt"><input type="radio" name="rep-k" value="all" id="rep-k-all"> <span><b>Whole assemblage</b><br><small id="rep-all-lbl"></small></span></label>
+      <div class="rep-hint" style="margin:-4px 0 6px 4px"><label><input type="checkbox" id="rep-all-atlas" checked> include the photo atlas (best-documented fragment of each taxon; needs the photo folder)</label></div>
+      <div class="rep-hint">Taxon and type reports summarise the open file: sites, SU, channels, taphonomy, IAWA profile (share of fragments with each feature present), the list of fragments and all their photographs (from the photo folder, 12 per page after the first). The whole-assemblage report summarises every record of the open file: composition, taxa, ubiquity, taxa × SU, channels, SU, diversity indices, discovery curves (TDC, saturation, CDC), ecology, taphonomy, fractures and, if ticked, a photo atlas.</div>
     </div>
     <div class="modal-foot"><button class="btn-cancel" onclick="closeReportModal()">Cancel</button><button class="btn-apply" onclick="makeReport()">📄 Make PDF</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<div id="help-tip"></div>
 </div>
+<div id="help-tip"></div>
 
 
 <script>
@@ -1565,7 +1597,7 @@ const VIEWS_PHOTO=[
 const VIEWS=[...VIEWS_SECTIONS,...VIEWS_PHOTO];
 
 
-const CSV_COLS=['id_det','site_code','id_samp','trench','su','context','channel','fraction','fracture_type',
+const CSV_COLS=['id_det','site_code','id_samp','trench','su','context','channel','fraction','fracture_type','fragility',
   'wood_type',
   'det','family','eco','tipo','tipo_desc','tipo_resolved',
   'undetermined','twig','pith','bark','reaction_wood','curv',
@@ -1592,7 +1624,7 @@ const PILL_LOCK_GROUPS=['fraction'];
 // ============================================================
 // PILL TOGGLE
 // ============================================================
-const pillValues={hflf:'',fraction:'',fracture_type:''};
+const pillValues={hflf:'',fraction:'',fracture_type:'',fragility:''};
 
 function setPill(group,value){
   // secondo click sulla stessa pill = deseleziona
@@ -1612,7 +1644,7 @@ function loadPills(group,value){
 }
 
 function resetPills(){
-  ['hflf','fraction','fracture_type'].forEach(g=>loadPills(g,''));
+  ['hflf','fraction','fracture_type','fragility'].forEach(g=>loadPills(g,''));
 }
 
 // ---- CHANNEL LOCK: uno o più canali spuntati; il canale del record passa al successivo se è spuntato ----
@@ -2138,6 +2170,7 @@ function getFormData(){
     channel:pillValues.hflf,
     fraction:pillValues.fraction,
     fracture_type:pillValues.fracture_type,
+    fragility:pillValues.fragility,
     wood_type:currentWoodType,
     det:document.getElementById('det').value,
     family:document.getElementById('family').value,
@@ -2184,6 +2217,16 @@ function downloadCSV(){
 // ============================================================
 // NAVIGAZIONE RECORD
 // ============================================================
+// KEEP su un record esistente: i campi vuoti si riempiono con i valori bloccati; quelli compilati non si toccano
+function fillEmptyLocked(saved,prevCh,r){
+  Object.entries(saved).forEach(([id,val])=>{
+    if(!val) return;
+    if(id.startsWith('__pill__')){const g=id.replace('__pill__','');if(!r[g]) loadPills(g,val);}
+    else if(!r[id]){const el=document.getElementById(id);if(el) el.value=val;}
+  });
+  if(!r.channel){const nch=nextChannel(prevCh);if(nch) loadPills('hflf',nch);}
+}
+
 function loadRecord(idx){
   if(idx<0||idx>=records.length){
     showToast('Record not found',true);return;
@@ -2191,6 +2234,7 @@ function loadRecord(idx){
   try{
   currentIndex=idx;const r=records[idx];
   if(!r){showToast('Empty or corrupted record',true);return;}
+  const keepLocked=getLockedValues(),keepPrevCh=pillValues.hflf; // KEEP: valori del record che si lascia
   ['site_code','id_det','id_samp','trench','su','context',
    'det','family','eco','other_alteration','note','operator','microscope','magnification','date'].forEach(id=>{
     const el=document.getElementById(id);if(el) el.value=r[id]||'';
@@ -2211,6 +2255,8 @@ function loadRecord(idx){
   loadPills('hflf',r.channel||'');
   loadPills('fraction',r.fraction||'');
   loadPills('fracture_type',r.fracture_type||'');
+  loadPills('fragility',r.fragility||'');
+  fillEmptyLocked(keepLocked,keepPrevCh,r); // KEEP riempie solo i campi vuoti, mai quelli già compilati
   // tipo di legno del record → ri-renderizza il checklist giusto PRIMA di
   // ripristinare i checkbox, altrimenti gli id trv_/tan_/rad_ dell'altro
   // sistema non esistono ancora nel DOM
@@ -2239,8 +2285,7 @@ function loadRecord(idx){
     const item=document.getElementById(`${id}-item`);
     if(cb){
       cb.checked=String(r[id])==='1';
-      const isBlue=id==='curv';
-      if(item){item.classList.toggle('on',cb.checked);item.style.borderColor=cb.checked?(isBlue?'var(--blue-br)':'var(--acc-br)'):'transparent';item.style.background=cb.checked?(isBlue?'var(--blue-bg)':'var(--acc-bg)'):'';} 
+      if(item){item.classList.toggle('on',cb.checked);item.style.borderColor=cb.checked?'var(--sel-br)':'transparent';item.style.background=cb.checked?'var(--sel-bg)':'';} 
     }
   });
   // foto: i nomi sono nel CSV; le immagini si leggono dalla cartella foto, se collegata
@@ -2577,9 +2622,8 @@ function toggleMorpho(id){
   const item=document.getElementById(`${id}-item`);
   cb.checked=!cb.checked;
   item.classList.toggle('on',cb.checked);
-  const isBlue=id==='curv';
-  item.style.borderColor=cb.checked?(isBlue?'var(--blue-br)':'var(--acc-br)'):'transparent';
-  item.style.background=cb.checked?(isBlue?'var(--blue-bg)':'var(--acc-bg)'):'';
+  item.style.borderColor=cb.checked?'var(--sel-br)':'transparent';
+  item.style.background=cb.checked?'var(--sel-bg)':'';
 }
 
 // ============================================================
@@ -2734,6 +2778,8 @@ function openReportModal(){
   if(cur.det&&dets.includes(cur.det.trim())) st.value=cur.det.trim();
   if(cur.tipo&&tipi.includes(cur.tipo)) sy.value=cur.tipo;
   document.getElementById('rep-k-taxon').disabled=!dets.length;document.getElementById('rep-k-tipo').disabled=!tipi.length;
+  document.getElementById('rep-all-lbl').textContent=`${records.length} fragments · ${new Set(records.map(r=>unitOf(r)||'—')).size} SU / contexts`;
+  document.getElementById('rep-k-all').disabled=!records.length;
   document.getElementById('rep-k-rec').checked=true;
   document.getElementById('report-overlay').classList.add('open');
 }
@@ -2742,6 +2788,7 @@ async function makeReport(){
   const k=document.querySelector('input[name="rep-k"]:checked').value;
   closeReportModal();
   if(k==='rec') return await printReport();
+  if(k==='all') return await printAssemblageReport();
   const v=document.getElementById(k==='taxon'?'rep-taxon':'rep-tipo').value;if(!v) return;
   const recs=records.filter(r=>k==='taxon'?String(r.det||'').trim()===v:String(r.tipo||'').trim()===v);
   if(!recs.length){showToast('No fragments',true);return;}
@@ -2798,6 +2845,9 @@ td.c{font-family:'Courier New',monospace;font-weight:700;color:#7a4f00;width:34p
 .big{font-size:1.9em;font-weight:700;font-family:'Courier New',monospace;line-height:1}
 .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .kpi div{background:#f6f5ef;border-radius:5px;padding:8px 10px}.kpi label{display:block;font-size:.72em;color:#8a8878;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.page.land{width:1123px;height:794px}
+.mx th.u{letter-spacing:0;text-transform:none;font-size:.78em;padding:3px 2px;word-break:break-all}.mx td.n{padding-left:2px;padding-right:2px}
+@page land{size:A4 landscape;margin:0}.page.land{page:land}
 @media print{body{background:#fff}.page{margin:0;box-shadow:none}}`;
 function repFoot(page,total){
   const f=(csvHandle&&csvHandle.name)||openedName||'';
@@ -2816,12 +2866,13 @@ window.onload=async function(){
   try{
     await Promise.all([].slice.call(document.images).map(function(im){return im.complete?0:new Promise(function(ok){im.onload=im.onerror=ok;});}));
     fit();
-    var jsPDF=window.jspdf.jsPDF;var pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-    var pages=document.querySelectorAll('.page');
+    var jsPDF=window.jspdf.jsPDF;var pages=document.querySelectorAll('.page');
+    var pdf=new jsPDF({orientation:pages[0].classList.contains('land')?'landscape':'portrait',unit:'mm',format:'a4'});
     for(var i=0;i<pages.length;i++){
       var c=await html2canvas(pages[i],{scale:2.5,useCORS:true,backgroundColor:'#ffffff',logging:false});
-      if(i) pdf.addPage();
-      pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);
+      var ld=pages[i].classList.contains('land');
+      if(i) pdf.addPage('a4',ld?'landscape':'portrait');
+      pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,ld?297:210,ld?210:297);
     }
     pdf.save(FNAME);
   }catch(e){
@@ -2859,7 +2910,34 @@ function repShrink(src,max){
     im.onerror=()=>ok(src);im.src=src;});
 }
 // pagine numerate: ogni corpo diventa un foglio A4 con il suo piè di pagina
-function repPages(bodies){return bodies.map((b,i)=>`<div class="page">${b}${repFoot(i+1,bodies.length)}</div>`).join('');}
+function repPages(bodies){return bodies.map((b,i)=>`<div class="page${b.startsWith('<!--land-->')?' land':''}">${b}${repFoot(i+1,bodies.length)}</div>`).join('');}
+// impaginazione a misura: misura le righe (<tr class="pk">) in una pagina nascosta e riempie ogni pagina fino in fondo.
+// mk(righe,k,ultima) → corpo della pagina k (righe = HTML già unito); deve finire con <div class="sp" style="flex:1"></div>.
+// Sull'ultima pagina mk aggiunge le righe di coda (totali, note): ci devono stare, altrimenti l'ultima riga passa a una pagina nuova.
+async function repPack(rows,mk,land,spread){
+  const fr=document.createElement('iframe');
+  fr.style.cssText=`position:fixed;left:-12000px;top:0;border:0;width:${land?1123:794}px;height:${land?794:1123}px`;
+  document.body.appendChild(fr);
+  try{
+    const d=fr.contentDocument;d.open();d.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${REP_CSS}</style></head><body></body></html>`);d.close();
+    const pg=html=>{d.body.innerHTML=`<div class="page${land?' land':''}">${html}${repFoot(1,1)}</div>`;return d.body.firstChild;};
+    const free=(k,last)=>pg(mk('',k,last)).querySelector('.sp').getBoundingClientRect().height-6;
+    const hs=[...pg(mk(rows.join(''),0,false)).querySelectorAll('tr.pk')].map(t=>t.getBoundingClientRect().height);
+    const out=[];let i=0;
+    do{const cap=free(out.length,false);let h=0,j=i;
+      while(j<rows.length&&h+hs[j]<=cap){h+=hs[j];j++;}
+      if(j===i&&i<rows.length) j=i+1;
+      out.push([i,j]);i=j;
+    }while(i<rows.length);
+    const sumH=r=>{let h=0;for(let x=r[0];x<r[1];x++) h+=hs[x];return h;};
+    let l=out[out.length-1];const capL=free(out.length-1,true);
+    while(l[1]-l[0]>1&&sumH(l)>capL) l[1]--;
+    if(l[1]<rows.length) out.push([l[1],rows.length]);
+    // spread: con poche righe le distanzia (al massimo di <spread> volte) per occupare anche l'altezza della pagina
+    return out.map((r,k)=>{const last=k===out.length-1,f=spread&&sumH(r)?Math.min(spread,free(k,last)/sumH(r)):1;
+      return mk(rows.slice(r[0],r[1]).map((x,q)=>f>1.02?x.replace('<tr class="pk">',`<tr class="pk" style="height:${(hs[r[0]+q]*f).toFixed(1)}px">`):x).join(''),k,last);});
+  }finally{fr.remove();}
+}
 // ---- un record (il form) ----
 async function printReport(){
   const d=getFormData();
@@ -2938,6 +3016,154 @@ ${isT?`<div><div class="st">Identifications of the fragments of this type</div><
   else p1=p1.replace('<div class="ph">',ftab(rows)+'<div class="ph">');
   const bodies=[p1,...chunks.map(ch=>`${head('fragments')}${ftab(ch)}<div style="flex:1"></div>`),...repPhotoPages(phMore,head('photographs'),ph1.length+1,photos.length)];
   repOpen(`${isT?'type':'taxon'} report — ${value}`,`report_${isT?'type':'taxon'}_${String(value).replace(/[^\w.-]+/g,'_')}.pdf`,repPages(bodies));
+}
+
+// ---- tutto l'assemblaggio del file aperto ----
+async function printAssemblageReport(){
+  const R=records.slice();
+  if(!R.length){showToast('No records',true);return;}
+  const T=v=>String(v==null?'':v).trim();
+  const uKey=r=>unitOf(r)||'—';
+  const cmpU=(a,b)=>a==='—'?1:b==='—'?-1:a.localeCompare(b,undefined,{numeric:true});
+  const cls=r=>{const d=T(r.det);if(String(r.undetermined)==='1'||d==='undetermined') return 'indet';if(!d) return 'pending';return isTaxonCountable(d)?'id':'amb';};
+  const pc=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
+  const n=R.length;
+  const cnt=(arr,f)=>{const o={};arr.forEach(r=>{const v=T(f(r))||'—';o[v]=(o[v]||0)+1;});return Object.entries(o).sort((a,b)=>b[1]-a[1]);};
+  const list=(arr,max)=>arr.slice(0,max).map(([k,v])=>`<span class="tag">${escH(k)} <b>${v}</b></span>`).join('')+(arr.length>max?`<span class="tag">+${arr.length-max}</span>`:'');
+  const C={id:0,indet:0,amb:0,pending:0};R.forEach(r=>C[cls(r)]++);
+  const ids=R.filter(r=>cls(r)==='id');
+  const units=[...new Set(R.map(uKey))].sort(cmpU);
+  const unitsId=[...new Set(ids.map(uKey))].sort(cmpU);
+  const sites=[...new Set(R.map(r=>T(r.site_code)).filter(Boolean))];
+  // taxa (solo frammenti identificati e contabili: niente indeterminati, niente 'A/B')
+  const tx={};
+  ids.forEach(r=>{const d=T(r.det),o=tx[d]||(tx[d]={name:d,n:0,fam:{},u:{}});o.n++;const f=T(r.family);if(f) o.fam[f]=(o.fam[f]||0)+1;const u=uKey(r);o.u[u]=(o.u[u]||0)+1;});
+  const taxa=Object.values(tx).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
+  taxa.forEach(t=>{t.family=Object.entries(t.fam).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||((n)=>{const e=TAXA_DICT[n]||TAXA_DICT[Object.keys(TAXA_DICT).find(k=>k.split(' ')[0]===n.split(' ')[0])||''];return e?e.family:'';})(t.name);t.ub=Object.keys(t.u).length;});
+  const maxN=taxa.length?taxa[0].n:1;
+  const head=sub=>`<div class="hd"><div><div class="app">AnthracoForm · assemblage report${sub?' · '+sub:''}</div><div class="ttl">${escH(sites.join(' · ')||'Anthracological assemblage')}</div><div class="sub">${escH(REGION.name||'')}</div></div><div class="id">fragments<b>${n}</b>${new Date().toISOString().slice(0,10)}</div></div>`;
+  const chunk=(arr,first,rest)=>{const out=[arr.slice(0,first)];for(let i=first;i<arr.length;i+=rest) out.push(arr.slice(i,i+rest));return out;};
+  // canali in ordine di lavoro
+  const ORD=['HC','HF','LF','DS','STR','C14'];
+  const chans=[...new Set(R.map(r=>T(r.channel).toUpperCase()||'—'))].sort((a,b)=>{const x=ORD.indexOf(a),y=ORD.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b);});
+  const chOf=r=>T(r.channel).toUpperCase()||'—';
+  const withAtlas=!!(document.getElementById('rep-all-atlas')&&document.getElementById('rep-all-atlas').checked);
+  const bodies=[];
+  // ---- pagina/e 1: sintesi + elenco dei taxa ----
+  const kpi=`<div class="kpi"><div><label>fragments</label><span class="big">${n}</span></div><div><label>identified</label><span class="big">${C.id}</span></div><div><label>undetermined</label><span class="big">${C.indet}</span> <small style="color:#8a8878">${pc(C.indet,C.id+C.amb+C.indet)}</small></div><div><label>taxa</label><span class="big">${taxa.length}</span></div><div><label>SU / contexts</label><span class="big">${units.length}</span></div></div>`;
+  const extra=[C.amb?`ambiguous identification (A/B): ${C.amb}`:'',C.pending?`not yet identified: ${C.pending}`:''].filter(Boolean);
+  const tags=`<div class="row3"><div><div class="st">Channels</div><div class="tags">${list(cnt(R,chOf),8)}</div></div><div><div class="st">Fractions</div><div class="tags">${list(cnt(R,r=>r.fraction),6)}</div></div><div><div class="st">Trenches</div><div class="tags">${list(cnt(R,r=>r.trench),8)}</div></div></div>${extra.length?`<div class="note" style="white-space:normal">${extra.join(' · ')} — not counted among the taxa below</div>`:''}`;
+  const taxRows=(rows,off)=>rows.map((t,i)=>`<tr><td class="n">${off+i+1}</td><td>${repTaxon(t.name)}</td><td>${escH(t.family||'')}</td><td class="n">${t.n}</td><td class="n">${pc(t.n,C.id)}</td><td style="width:90px"><div class="bar"><i style="width:${(100*t.n/maxN).toFixed(0)}%"></i></div></td><td class="n">${t.ub}/${unitsId.length} · ${pc(t.ub,unitsId.length)}</td></tr>`).join('');
+  const taxTab=(rows,off)=>`<div><div class="st">Taxa — identified fragments (${C.id}) · ubiquity = SU where the taxon occurs / SU with identified fragments</div><table><thead><tr><th style="text-align:right">#</th><th>taxon</th><th>family</th><th style="text-align:right">n</th><th style="text-align:right">%</th><th></th><th style="text-align:right">ubiquity</th></tr></thead><tbody>${rows.length?taxRows(rows,off):'<tr><td colspan="7" class="none">no identified fragments</td></tr>'}</tbody></table></div>`;
+  const tch=chunk(taxa,18,40);
+  let off=0;
+  tch.forEach((rows,i)=>{bodies.push(i?`${head('taxa')}${taxTab(rows,off)}<div style="flex:1"></div>`:`${head('')}${kpi}${tags}${taxTab(rows,off)}<div style="flex:1"></div>`);off+=rows.length;});
+  // ---- matrice taxa × SU (conteggi): pagine A4 orizzontali, blocchi di SU di uguale larghezza, tutto lo spazio occupato ----
+  // ultime colonne e ultime righe: totale della pagina (le SU di questa pagina) e totale assoluto (tutto l'assemblaggio)
+  if(taxa.length&&unitsId.length){
+    const uStat={};unitsId.forEach(u=>{const rs=R.filter(r=>uKey(r)===u);uStat[u]={id:rs.filter(r=>cls(r)==='id').length,ind:rs.filter(r=>cls(r)==='indet').length,tax:taxa.filter(t=>t.u[u]).length};});
+    const mx=Math.max(1,...taxa.flatMap(t=>Object.values(t.u)),...unitsId.map(u=>Math.max(uStat[u].id,uStat[u].ind,uStat[u].tax)));
+    const per=Math.min(24,Math.floor(737/Math.max(30,String(mx).length*6.6+10)));   // 737 px = larghezza utile della pagina orizzontale meno taxon e totali
+    const nb=Math.ceil(unitsId.length/per),sz=Math.ceil(unitsId.length/nb),cb=[];
+    for(let i=0;i<unitsId.length;i+=sz) cb.push(unitsId.slice(i,i+sz));
+    const indetOut=C.indet-unitsId.reduce((a,u)=>a+uStat[u].ind,0);   // indeterminati nelle SU senza frammenti identificati (non sono colonne)
+    const dot='<span style="color:#d6d4c6">·</span>';
+    for(let ci=0;ci<cb.length;ci++){
+      const cols=cb[ci],sum=f=>cols.reduce((a,u)=>a+f(u),0);
+      const th=cols.map(u=>`<th class="u" style="text-align:right">${escH(u)}</th>`).join('');
+      const trs=taxa.map(t=>`<tr class="pk"><td>${repTaxon(t.name)}</td>${cols.map(u=>`<td class="n">${t.u[u]||dot}</td>`).join('')}<td class="n" style="background:#f6f5ef"><b>${sum(u=>t.u[u]||0)||dot}</b></td><td class="n"><b>${t.n}</b></td></tr>`);
+      const ft=[['identified',u=>uStat[u].id,sum(u=>uStat[u].id),C.id],['taxa',u=>uStat[u].tax,taxa.filter(t=>cols.some(u=>t.u[u])).length,taxa.length],['undetermined',u=>uStat[u].ind,sum(u=>uStat[u].ind),C.indet]]
+        .map(([l,f,pgT,allT],i)=>`<tr style="background:#f6f5ef${i?'':';border-top:1.5px solid #bdbbad'}"><td><b>${l}</b></td>${cols.map(u=>`<td class="n"><b>${f(u)}</b></td>`).join('')}<td class="n"><b>${pgT}</b></td><td class="n"><b>${allT}</b></td></tr>`).join('');
+      const mk=(rs,k,last)=>`<!--land-->${head('taxa × SU')}<div><div class="st">Identified fragments per taxon and SU — SU block ${ci+1}/${cb.length}${k?' · taxa continued':''} · Σ page = SU of this page · Σ all = whole assemblage</div><table class="mx" style="table-layout:fixed"><colgroup><col style="width:190px">${cols.map(()=>'<col>').join('')}<col style="width:58px"><col style="width:58px"></colgroup><thead><tr><th>taxon</th>${th}<th style="text-align:right;background:#f6f5ef">Σ page</th><th style="text-align:right">Σ all</th></tr></thead><tbody>${rs}${last?ft:''}</tbody></table>${last&&indetOut>0?`<div class="note" style="white-space:normal;margin-top:8px;font-size:.9em">Undetermined, Σ all: includes ${indetOut} fragment${indetOut>1?'s':''} from SU without identified fragments (not listed as columns).</div>`:''}</div><div class="sp" style="flex:1"></div>`;
+      (await repPack(trs,mk,true,1.8)).forEach(x=>bodies.push(x));
+    }
+  }
+  // ---- canali e unità ----
+  const chRow=c=>{const rs=R.filter(r=>chOf(r)===c),i=rs.filter(r=>cls(r)==='id'),u=rs.filter(r=>cls(r)==='indet'),a=rs.filter(r=>cls(r)==='amb');
+    return `<tr><td><b>${escH(c)}</b></td><td class="n">${rs.length}</td><td class="n">${i.length}</td><td class="n">${u.length}</td><td class="n">${pc(u.length,i.length+a.length+u.length)}</td><td class="n">${new Set(i.map(r=>T(r.det))).size}</td></tr>`;};
+  const chTab=`<div><div class="st">Channels</div><table><thead><tr><th>channel</th><th style="text-align:right">fragments</th><th style="text-align:right">identified</th><th style="text-align:right">undetermined</th><th style="text-align:right">% undet.</th><th style="text-align:right">taxa</th></tr></thead><tbody>${chans.map(chRow).join('')}</tbody></table></div>`;
+  const uRow=u=>{const rs=R.filter(r=>uKey(r)===u),i=rs.filter(r=>cls(r)==='id'),x=rs.filter(r=>cls(r)==='indet'),a=rs.filter(r=>cls(r)==='amb');
+    const top=cnt(i,r=>r.det).slice(0,3).map(([k,v])=>`${repTaxon(k)} ${pc(v,i.length)}`).join(' · ');
+    return `<tr class="pk"><td><b>${escH(u)}</b></td><td>${escH([...new Set(rs.map(r=>T(r.trench)).filter(Boolean))].join(', '))}</td><td class="n">${rs.length}</td><td class="n">${i.length}</td><td class="n">${x.length}</td><td class="n">${pc(x.length,i.length+a.length+x.length)}</td><td class="n">${new Set(i.map(r=>T(r.det))).size}</td><td style="font-size:.88em">${top||'<span class="none">—</span>'}</td></tr>`;};
+  const uTab=(rs,first)=>`<div><div class="st">SU / contexts${first?'':' (continued)'}</div><table style="table-layout:fixed"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:66px"><col style="width:66px"><col style="width:52px"><col style="width:56px"><col style="width:44px"><col></colgroup><thead><tr><th>SU</th><th>trench</th><th style="text-align:right">fragments</th><th style="text-align:right">identified</th><th style="text-align:right">undet.</th><th style="text-align:right">% undet.</th><th style="text-align:right">taxa</th><th>main taxa (% of identified)</th></tr></thead><tbody>${rs}</tbody></table></div>`;
+  (await repPack(units.map(uRow),(rs,k)=>k?`${head('SU')}${uTab(rs,false)}<div class="sp" style="flex:1"></div>`:`${head('')}${chTab}${uTab(rs,true)}<div class="sp" style="flex:1"></div>`,false)).forEach(x=>bodies.push(x));
+  // ---- indici per SU (HF+LF, come nei riepiloghi di AF) ----
+  const hfl=R.filter(isHFLF);
+  const divOf=rs=>{const c=cnt(rs.filter(r=>cls(r)==='id'),r=>r.det).map(x=>x[1]);const N=c.reduce((a,b)=>a+b,0),S=c.length;
+    const H=N?-c.reduce((a,k)=>a+(k/N)*Math.log(k/N),0):null,D=N>1?1-c.reduce((a,k)=>a+(k/N)*(k/N),0):null,J=S>1?H/Math.log(S):null;
+    const cs=c.slice().sort((a,b)=>a-b),G=S>1?cs.reduce((a,k,i)=>a+(2*(i+1)-S-1)*k,0)/(S*N):null;
+    return {N,S,H,D,J,G,fr:N?rs.filter(r=>cls(r)==='indet').length/N:null,hf:rs.filter(r=>chOf(r)==='HF').length,lf:rs.filter(r=>chOf(r)==='LF').length};};
+  const fx=(v,d)=>v==null||!isFinite(v)?'<span style="color:#b5b3a5">—</span>':v.toFixed(d);
+  const dRow=(l,d,b)=>`<tr${b?' style="background:#f6f5ef"':' class="pk"'}><td><b>${escH(l)}</b></td><td class="n">${d.hf}</td><td class="n">${d.lf}</td><td class="n">${d.N}</td><td class="n">${d.S}</td><td class="n">${fx(d.H,3)}</td><td class="n">${fx(d.D,3)}</td><td class="n">${fx(d.J,3)}</td><td class="n">${fx(d.G,3)}</td><td class="n">${fx(d.fr,2)}</td></tr>`;
+  const dUnits=units.filter(u=>hfl.some(r=>uKey(r)===u));
+  if(dUnits.length){
+    const dTab=(rs,last,first)=>`<div><div class="st">Diversity and fragmentation by SU — HF+LF fragments${first?'':' (continued)'}</div><table style="table-layout:fixed"><colgroup><col style="width:130px"></colgroup><thead><tr><th>SU</th><th style="text-align:right">HF</th><th style="text-align:right">LF</th><th style="text-align:right">N ident.</th><th style="text-align:right">S taxa</th><th style="text-align:right">Shannon H′</th><th style="text-align:right">Simpson 1−D</th><th style="text-align:right">Pielou J</th><th style="text-align:right">Gini</th><th style="text-align:right">Fr/Pr</th></tr></thead><tbody>${rs}${last?dRow('all HF+LF',divOf(hfl),true):''}</tbody></table>${last?`<div class="note" style="white-space:normal;margin-top:8px;font-size:.9em">Identified HF+LF fragments only (the probabilistic channels; HC, DS, STR and C14 do not enter the abundances). H′ = −Σ p ln p · 1−D = 1−Σ p² · J = H′ / ln S · Gini on the taxon abundances · Fr/Pr = undetermined / identified fragments. With very few fragments the indices are not informative: read them together with N.</div>`:''}</div>`;
+    (await repPack(dUnits.map(u=>dRow(u,divOf(hfl.filter(r=>uKey(r)===u)))),(rs,k,last)=>`${head('indices')}${dTab(rs,last,!k)}<div class="sp" style="flex:1"></div>`,false)).forEach(x=>bodies.push(x));
+  }
+  // ---- curve: TDC (HC, sito), saturazione (HF+LF, SU), CDC (DS, SU), solo frammenti con un taxon ----
+  const curveSvg=(d,seed)=>{
+    const W=240,H=150,ml=28,mr=10,mt=10,mb=22,pw=W-ml-mr,ph=H-mt-mb,nn=d.total,maxX=Math.max(nn,10),maxY=Math.max(d.taxa,1)+1;
+    const col=nn>=SAT_STEPS[0]?'#3a9a6c':nn>=SAT_STEPS[0]/2?'#d99a12':'#768390';
+    const sx=x=>ml+x/maxX*pw,sy=y=>mt+ph-y/maxY*ph;
+    const pts=[[0,seed||0],...d.points.map(p=>[p.x,p.y])];
+    const line=pts.map((p,i)=>`${i?'L':'M'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+    let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#fff;border:1px solid #e2e0d1;border-radius:3px">`;
+    [0,Math.round(d.taxa/2),d.taxa].filter((v,i,a)=>a.indexOf(v)===i).forEach(y=>{g+=`<line x1="${ml}" x2="${W-mr}" y1="${sy(y).toFixed(1)}" y2="${sy(y).toFixed(1)}" stroke="#e2e0d1"/><text x="${ml-4}" y="${(sy(y)+3).toFixed(1)}" font-size="8" text-anchor="end" fill="#8a8878">${y}</text>`;});
+    SAT_STEPS.filter(m=>m<=maxX).forEach(m=>{const x=sx(m).toFixed(1);g+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ph}" stroke="${col}" stroke-dasharray="3,3"/><text x="${x}" y="${mt+ph+11}" font-size="8" text-anchor="middle" fill="${col}" font-weight="700">${m}</text>`;});
+    g+=`<path d="${line} L${sx(nn).toFixed(1)},${sy(0).toFixed(1)} L${sx(0)},${sy(0).toFixed(1)} Z" fill="${col}" opacity=".13"/><path d="${line}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    g+=`<text x="${ml}" y="${mt+ph+11}" font-size="8" text-anchor="middle" fill="#8a8878">0</text>`;
+    if(!SAT_STEPS.includes(nn)) g+=`<text x="${sx(nn).toFixed(1)}" y="${mt+ph+20}" font-size="8" text-anchor="middle" fill="${col}" font-weight="700">${nn}</text>`;
+    return g+'</svg>';
+  };
+  const cvCell=(title,sub,d,seed)=>`<div><div style="display:flex;justify-content:space-between;font-size:.9em;margin-bottom:2px"><b>${escH(title)}</b><span style="color:#8a8878;font-family:'Courier New',monospace;font-size:.88em">${sub}</span></div>${curveSvg(d,seed)}</div>`;
+  const cvPages=(cells,sub,intro)=>{for(let i=0;i<cells.length;i+=12) bodies.push(`${head(sub)}<div><div class="st">${intro}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 12px">${cells.slice(i,i+12).join('')}</div></div><div style="flex:1"></div>`);};
+  const cv1=[];
+  [...new Set(R.filter(isHC).map(r=>siteKey(r)||'(no site)'))].sort().forEach(si=>{const d=getTDCData(si);if(d.points.length) cv1.push(cvCell('TDC · '+si,`HC · n ${d.total} · S ${d.taxa}`,d,0));});
+  dUnits.forEach(u=>{const d=getSatCurveData(u);if(d.points.length) cv1.push(cvCell('SU '+u,`HF+LF · n ${d.total} · S ${d.taxa}`,d,0));});
+  if(cv1.length) cvPages(cv1,'curves','Discovery curves — x: fragments on the curve (only fragments with a taxon: no undetermined, cf. or A/B) · y: distinct taxa · dashed lines: steps '+SAT_STEPS.join('/'));
+  const cv2=[];
+  units.filter(u=>R.some(r=>uKey(r)===u&&isDS(r))).forEach(u=>{const d=getCDCData(u);if(d.points.length) cv2.push(cvCell('CDC · SU '+u,`DS · n ${d.total} · +${d.newFromDS} new`,d,d.seedSize));});
+  if(cv2.length) cvPages(cv2,'CDC (DS)','Conditional discovery curves of dry sieving — the curve starts from the taxa already found in HF+LF of the same SU; the rise above the starting level is what DS adds');
+  // ---- tafonomia, morfologia, fratture ----
+  const has=(r,k)=>String(r[k])==='1';
+  const others=cnt(R,r=>r.other_alteration).filter(x=>x[0]!=='—');
+  const tRows=TAPH.map(t=>({l:t.l,f:r=>has(r,t.id)}));
+  const othSplit={};R.forEach(r=>T(r.other_alteration).split(';').map(x=>x.trim()).filter(Boolean).forEach(x=>{othSplit[x]=(othSplit[x]||0)+1;}));
+  Object.keys(othSplit).forEach(k=>tRows.push({l:k,f:r=>T(r.other_alteration).split(';').map(x=>x.trim()).includes(k)}));
+  const chTh=chans.map(c=>`<th style="text-align:right">${escH(c)}</th>`).join('');
+  const matRow=(l,f)=>{const tot=R.filter(f).length;return `<tr><td>${escH(l)}</td>${chans.map(c=>`<td class="n">${R.filter(r=>chOf(r)===c&&f(r)).length||'<span style="color:#d6d4c6">·</span>'}</td>`).join('')}<td class="n"><b>${tot}</b></td><td class="n">${pc(tot,n)}</td></tr>`;};
+  const matHead=lbl=>`<thead><tr><th>${lbl}</th>${chTh}<th style="text-align:right">tot</th><th style="text-align:right">% of ${n}</th></tr></thead>`;
+  const fr=cnt(R,r=>r.fracture_type).map(x=>x[0]);
+  const morph=['twig','pith','bark','reaction_wood','curv'].map(k=>({l:k.replace('_',' '),k:R.filter(r=>has(r,k)).length}));
+  const wt=cnt(R,r=>r.wood_type==='g'?'softwood':r.wood_type==='a'?'hardwood':r.wood_type);
+  const ecoRs=R.filter(r=>isHFLF(r)&&cls(r)==='id');
+  const ecoTab=(typeof ECO_CATS!=='undefined'&&ecoRs.length)?(()=>{const cc=ECO_CATS.map(c=>({l:c.label,col:c.color,k:ecoRs.filter(r=>c.match.test(T(r.eco))).length}));const un=ecoRs.length-cc.reduce((a,c)=>a+c.k,0);if(un>0) cc.push({l:'unclassified',col:'#b5b3a5',k:un});
+    return `<div><div class="st">Ecological composition — identified HF+LF fragments (${ecoRs.length})</div><table><thead><tr><th>category</th><th style="text-align:right">n</th><th style="text-align:right">%</th><th></th></tr></thead><tbody>${cc.map(c=>`<tr><td>${escH(c.l)}</td><td class="n">${c.k}</td><td class="n">${pc(c.k,ecoRs.length)}</td><td style="width:50%"><div class="bar"><i style="width:${(100*c.k/ecoRs.length).toFixed(0)}%;background:${c.col}"></i></div></td></tr>`).join('')}</tbody></table></div>`;})():'';
+  bodies.push(`${head('taphonomy')}
+<div><div class="st">Taphonomy — fragments showing the feature, by channel</div><table>${matHead('feature')}<tbody>${tRows.map(t=>matRow(t.l,t.f)).join('')}</tbody></table></div>
+<div><div class="st">Fracture type, by channel</div><table>${matHead('fracture')}<tbody>${fr.map(k=>matRow(k==='—'?'not recorded':k,r=>(T(r.fracture_type)||'—')===k)).join('')}</tbody></table></div>
+${ecoTab}
+<div class="row3"><div><div class="st">Morphology</div><div class="tags">${morph.map(m=>`<span class="tag g">${m.l} <b>${m.k}</b></span>`).join('')}</div></div><div><div class="st">Wood type</div><div class="tags">${list(wt,4)}</div></div><div><div class="st">Operators</div><div class="tags">${list(cnt(R,r=>r.operator),6)}</div></div></div>
+<div style="flex:1"></div>`);
+  // ---- atlante fotografico: il frammento meglio documentato di ogni taxon (TRV · TAN · RAD) ----
+  if(withAtlas){
+    if(!REM.photo.on) showToast('Photo folder not connected — the photo atlas is skipped',true);
+    else{
+      const sec=['trv','tan','rad'],phOf=(r,s)=>String(r['photo_'+s]||'').split(';').map(x=>x.trim()).filter(Boolean),nS=r=>sec.filter(s=>phOf(r,s).length).length;
+      const pick=[];taxa.forEach(t=>{const fr=ids.filter(r=>T(r.det)===t.name&&nS(r)).sort((a,b)=>nS(b)-nS(a)||(parseInt(a.id_det)||0)-(parseInt(b.id_det)||0));if(fr.length) pick.push({t,r:fr[0]});});
+      if(pick.length){
+        showToast(`Preparing the report: photo atlas, ${pick.length} taxa…`);
+        const cells=[];
+        for(const {t,r} of pick){for(const s of sec){const nm=phOf(r,s)[0],cap=`${repTaxon(t.name)} · <b>${s.toUpperCase()}</b> id ${escH(r.id_det)} · SU ${escH(unitOf(r)||'—')}`;
+          if(!nm){cells.push(`<div class="phc"><div class="im"><div class="miss">no ${s.toUpperCase()} photo</div></div><div class="cap">${cap}</div></div>`);continue;}
+          let du=null;try{du=await repShrink(await readAsDataURL(await photoFromDir(nm)),1000);}catch(e){}
+          cells.push(repPhCell({dataUrl:du,name:nm,cap}));}}
+        for(let i=0;i<cells.length;i+=12) bodies.push(`${head('photo atlas')}<div class="ph" style="min-height:0"><div class="st">Photo atlas — best-documented fragment of each taxon (${i/3+1}–${Math.min(i/3+4,pick.length)} of ${pick.length})</div><div class="phg" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)">${cells.slice(i,i+12).join('')}</div></div>`);
+      } else showToast('No photographs registered for the identified taxa',true);
+    }
+  }
+  const fn=`report_assemblage_${(sites.join('_')||'all').replace(/[^\w.-]+/g,'_')}.pdf`;
+  repOpen(`assemblage report — ${sites.join(', ')||'all records'}`,fn,repPages(bodies));
 }
 
 
@@ -3056,6 +3282,9 @@ function lookupTaxon(det){
   const spKey=`${genus} sp.`;
   if(userTaxaDict[spKey]) return userTaxaDict[spKey];
   if(TAXA_DICT[spKey]) return TAXA_DICT[spKey];
+  // 4. fallback per genere: famiglia da qualsiasi voce dello stesso genere; eco solo se univoca nel genere
+  const same=Object.entries({...TAXA_DICT,...userTaxaDict}).filter(([k])=>k.split(/\s+/)[0]===genus).map(([,x])=>x);
+  if(same.length){const ecos=[...new Set(same.map(x=>x.eco))];return {family:same[0].family,eco:ecos.length===1?ecos[0]:''};}
   return null;
 }
 
@@ -3131,16 +3360,26 @@ function isHFLF(r){const c=(r.channel||'').trim().toUpperCase();return c==='HF'|
 // Kabukcu & Chabal 2021 (200–300 contesti ricchi/tropicali, 250–400 temperati).
 const SAT_STEPS=[100,200,250,300,400];
 // Una sola funzione per tutte le curve. seed = taxa già noti (CDC: taxa HF+LF della US).
+// Numero di taxa distinti di un insieme di determinazioni. Una determinazione di genere («Tamarix sp.») non è un taxon in più
+// quando nello stesso insieme c'è già una specie dello stesso genere («Tamarix aphylla»): in quel caso è assorbita.
+function taxaCount(set){
+  const genusOnly=[],species=[];
+  set.forEach(d=>{const m=d.match(/^(\S+)\s+spp?\.?$/i);if(m)genusOnly.push(m[1].toLowerCase());else species.push(d);});
+  const withSp=new Set(species.map(d=>d.split(/\s+/)[0].toLowerCase()));
+  return species.length+new Set(genusOnly.filter(g=>!withSp.has(g))).size;
+}
 function buildCurve(recs,seed){
   const onCurve=recs.filter(r=>isCurveTaxon(r.det))
     .sort((a,b)=>(parseInt(a.id_det)||0)-(parseInt(b.id_det)||0));
-  const known=new Set(seed||[]);const points=[];let newCount=0;
+  const known=new Set(seed||[]);const points=[];let newCount=0,n=taxaCount(known);
   onCurve.forEach((r,i)=>{
-    const det=r.det.trim();const isNew=!known.has(det);
-    if(isNew){known.add(det);newCount++;}
-    points.push({x:i+1,y:known.size,det,isNew,id_det:r.id_det});
+    const det=r.det.trim();known.add(det);
+    const n2=taxaCount(known);const isNew=n2>n;
+    if(isNew)newCount++;
+    n=n2;
+    points.push({x:i+1,y:n,det,isNew,id_det:r.id_det});
   });
-  return{points,total:onCurve.length,excluded:recs.length-onCurve.length,taxa:known.size,newCount};
+  return{points,total:onCurve.length,excluded:recs.length-onCurve.length,taxa:n,newCount};
 }
 function stepInfo(n){
   const done=SAT_STEPS.filter(m=>n>=m),next=SAT_STEPS.find(m=>n<m);
@@ -3584,7 +3823,7 @@ function getCDCData(su){
   const seed=new Set();
   records.filter(r=>unitOf(r)===su && isHFLF(r)).forEach(r=>{if(isCurveTaxon(r.det))seed.add(r.det.trim());});
   const d=buildCurve(records.filter(r=>unitOf(r)===su && isDS(r)),seed);
-  d.seedSize=seed.size;d.newFromDS=d.newCount;d.knownTotal=d.taxa;d.hasSeed=seed.size>0;
+  d.seedSize=taxaCount(seed);d.newFromDS=d.newCount;d.knownTotal=d.taxa;d.hasSeed=seed.size>0;
   return d;
 }
 
@@ -4450,7 +4689,7 @@ function renderLookupChips(){
   if(codes.length===0){
     wrap.innerHTML='<span class="lookup-chips-empty">No codes selected — go to the Form tab to check IAWA characters in TRV / TAN / RAD</span>';
   } else {
-    wrap.innerHTML=codes.map(c=>`<span class="l-chip"${codeTip(c)}>${codeDisplay(c)}</span>`).join('');
+    wrap.innerHTML=codes.map(c=>`<span class="l-chip" data-code="${c}">${codeDisplay(c)}</span>`).join('');
   }
   // update tab badge
   const badge=document.getElementById('tab-lookup-count');
@@ -4495,9 +4734,9 @@ function renderLookupResults(){
         </div>
       </div>
       <div class="lr-body">
-        ${r.matched.length?`<div><div class="lr-mst">✓ matching</div><div class="lr-mpills">${r.matched.sort(iawaCompare).map(c=>`<span class="lr-mp m"${codeTip(c)}>${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
-        ${r.missing.length?`<div><div class="lr-mst">✕ absent in taxon</div><div class="lr-mpills">${r.missing.sort(iawaCompare).map(c=>`<span class="lr-mp x"${codeTip(c)}>${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
-        ${r.extra.length?`<div><div class="lr-mst">○ in taxon, not checked</div><div class="lr-mpills">${r.extra.sort(iawaCompare).map(c=>`<span class="lr-mp e"${codeTip(c)}>${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
+        ${r.matched.length?`<div><div class="lr-mst">✓ matching</div><div class="lr-mpills">${r.matched.sort(iawaCompare).map(c=>`<span class="lr-mp m" data-code="${c}">${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
+        ${r.missing.length?`<div><div class="lr-mst">✕ absent in taxon</div><div class="lr-mpills">${r.missing.sort(iawaCompare).map(c=>`<span class="lr-mp x" data-code="${c}">${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
+        ${r.extra.length?`<div><div class="lr-mst">○ in taxon, not checked</div><div class="lr-mpills">${r.extra.sort(iawaCompare).map(c=>`<span class="lr-mp e" data-code="${c}">${codeDisplay(c)}</span>`).join('')}</div></div>`:''}
       </div>
       <div class="lr-apply-row">
         <button class="lr-apply" onclick="applyToDet('${te}')">✓ Apply to det</button>
@@ -5012,6 +5251,7 @@ const HELP=[
  ['.pill-opt[data-group="hflf"][data-value="C14"]','C14: fragment chosen for radiocarbon dating. Identify it before sending it to the laboratory.'],
  ['.pill-opt[data-group="fraction"]','Size fraction of the fragment (mm). Stored as gt4, 4to2, 2to1, 1to05 so that spreadsheets do not turn them into dates.'],
  ['.pill-opt[data-group="fracture_type"]','Fracture type: how the fragment broke (irregular, cubical, wedge shaped, elongated).'],
+ ['.pill-opt[data-group="fragility"]','Fragility: how the fragment behaves when broken. fragile = crumbles, clean sections hard to obtain; hard = snaps cleanly, flat faces at the first attempt. Leave empty for a normal fragment.'],
  ['#det','Identification: type the taxon. Use "cf." for uncertain identifications, "A/B" when you cannot choose between two taxa. Uncertain ones stay out of the saturation curve.'],
  ['#btn-cf','Add or remove "cf." (uncertain identification).'],
  ['.undet-wrap','Undetermined: tick it when the fragment cannot be identified.'],
@@ -5028,6 +5268,7 @@ const HELP=[
  ['.sec-tools button','All others absent: every feature of this section that you have not touched becomes absent. Clear: empties the section (not assessed).'],
  ['.ditem .ddiag','D = diagnostic: mark a feature that decides the identification (e.g. uniseriate and multiseriate rays in Quercus). Present + D is saved as 2, absent + D as 3.'],
  ['.ditem','__IAWA__'],
+ ['#panel-lookup [data-code]','__IAWA__'],
  ['.search','Filter the features of this section by number or by words.'],
  ['#taph-list .titem','Taphonomic alteration seen on the fragment. Tick only what you see: an alteration that is not seen is left empty, never "absent".'],
  ['#other_alteration','Other alteration: free text for anything not in the list (several separated by ;).'],
@@ -5048,16 +5289,210 @@ const HELP=[
  ['#date','Date of identification.'],
  ['.btn-report','PDF report: a printable A4 sheet of this record, or of all the fragments of a taxon or of a provisional type.'],
  ['#btn-fallback','Download the CSV file (needed in browsers that cannot write files directly).'],
+ ['button[onclick="openTDCModal()"]','TDC, Taxonomic Discovery Curve: number of taxa found as fragments accumulate, for the whole site (HC determinations only). A curve that flattens means new fragments add no new taxa; a rising one means the assemblage is not yet characterised. Opens the chart, with PNG export.'],
+ ['button[onclick="openCDCModal()"]','CDC, Conditional Discovery Curve: the same idea per stratigraphic unit (DS), starting from the taxa list already found in HF+LF. Shows whether one SU adds taxa beyond those. Opens the chart, with PNG export.'],
+ ['button[onclick="openSumModal()"]','Summary of the stratigraphic unit / whole assemblage: counts and percentages per taxon, with the saturation curve.'],
 ];
 const HELP_SEL=HELP.map(h=>h[0]).join(',');
 let helpOn=true;
 try{if(localStorage.getItem('af_help')==='0') helpOn=false;}catch(e){}
+const HELP_IAWA={
+// ---- HARDWOODS (IAWA Committee 1989, Wheeler et al.) ----
+A1:'Abrupt structural change at the ring edge: flattened, thick-walled latewood fibres, a parenchyma line, or a jump in vessel size. A fragment smaller than a ring may show no boundary: then leave it empty, do not record 2.',
+A2:'Gradual or no change across the wood: no clear line between rings. Record it only if you can see enough wood to judge; on a tiny fragment leave it empty.',
+A3:'Earlywood vessels clearly larger than the latewood ones and forming a sharp zone, with an abrupt change to the latewood. Needs at least one whole ring, seen at low magnification.',
+A4:'In between 3 and 5: vessels grade in size across the ring, or the earlywood vessels are larger without a sharp zone. The three porosity classes intergrade: if in doubt, record the two closest.',
+A5:'Vessels of about the same size and evenly spread across the ring, with no earlywood zone. Porosity is independent of vessel arrangement (6–8).',
+A6:'Vessels lined up in bands perpendicular to the rays (straight, wavy, ulmiform or festooned). Record only a clear pattern; in ring-porous wood ignore the first row of earlywood vessels.',
+A7:'Vessels in lines running diagonally or radially across the rays, giving a flame-like look. Record only if distinct; ignore the earlywood row in ring-porous wood. Often combined with 8.',
+A8:'Vessels forming a branching, fan- or tree-like pattern (as in the latewood of many oaks). Grades into 7: record both if the pattern fits both.',
+A9:'At least 90% of the vessels are surrounded by other cells and touch no other vessel. Count on the cross-section at low magnification.',
+A10:'Radial files of 4 or more vessels are an obvious feature of the cross-section. Occasional multiples of 4 do not count; multiples of 2–3 are the default and need no code.',
+A11:'Irregular groups of vessels touching in several directions, frequent enough to see on a quick scan. May occur together with 10 and with 6.',
+A12:'Outline of the solitary vessels angular rather than round or oval. Look only at solitary vessels, because neighbouring vessels flatten each other; in ring-porous wood use the latewood.',
+A45:'Two clearly different vessel size classes in a wood that is not ring-porous. Do not use it for a normal range of sizes.',
+A56:'Balloon-like outgrowths of the adjacent parenchyma filling the vessel lumen, like thin-walled bubbles. Must be common, not sporadic; avoid sapwood, and in ring-porous wood check the earlywood vessels. Tyloses are bubbles; gums (58) are amorphous.',
+A58:'Amorphous, dark or coloured masses filling the vessel lumen, typical of heartwood. Use it only positively. Do not confuse them with soot or sediment in the vessels of the charcoal: real deposits sit inside the lumen and are the same in many vessels.',
+A68:'Fibre lumen at least 3 times wider than the double wall: large open fibres with thin walls, seen in cross-section.',
+A69:'Fibre lumen clearly open but narrower than 3 times the double wall thickness: the usual condition.',
+A70:'Fibre lumen almost or completely closed by the walls. In charcoal compare fibres of the same region of the ring, since wall thickness varies within a ring.',
+A75:'Axial parenchyma absent or extremely rare: look also in the longitudinal sections before concluding that it is absent.',
+A76:'Single strands or pairs of parenchyma cells scattered among the fibres, with no pattern. Hard to see without contents: check the tangential or radial section for the strands.',
+A77:'Short tangential lines or small groups of parenchyma among the fibres, not forming continuous bands. Grades into narrow bands (86).',
+A78:'Only a few parenchyma cells beside the vessels, or an incomplete sheath around them.',
+A79:'Complete sheath of parenchyma, at least one cell thick, around the vessel; circular or oval in outline.',
+A80:'Vasicentric parenchyma with lateral wings, i.e. extended sideways. It is the general class: record it together with 81 or 82 when they apply.',
+A81:'Aliform with short wings forming a lozenge or diamond around the vessel. Record with 80.',
+A82:'Aliform with long, thin wings spreading sideways like those of a bird. Record with 80.',
+A83:'Parenchyma of neighbouring vessels joined into irregular tangential or oblique bands. Intergrades with 85–86: record what you see.',
+A84:'Parenchyma on one side of the vessel only, usually the outer or the inner side.',
+A85:'Bands of apotracheal or paratracheal parenchyma more than 3 cells wide; visible to the naked eye. For marginal bands also record 89.',
+A86:'Narrow lines or bands of up to 3 cells in width, continuous or not.',
+A88:'Fine, regularly spaced lines of parenchyma, narrower than the rays, linking the rays like the rungs of a ladder.',
+A89:'Parenchyma band at the beginning or end of the growth ring (or seemingly marginal on your fragment), marking the boundary.',
+A131:'Intercellular canals formed in tangential rows after wounding, seen as rounded cavities lined by epithelial cells. Of traumatic origin only: do not use it for normal canals.',
+A132:'Tubes among the fibres containing latex or tannins (laticifers or tanniniferous tubes).',
+A124:'Large rounded cells with oil or mucilage, in or next to the ray parenchyma. Look at the cell contents in the tangential section.',
+A61:'Libriform fibres: simple pits or bordered pits whose chamber is smaller than 3 µm. Check the pits in longitudinal sections only, not in cross-section.',
+A90:'Axial parenchyma cells that are spindle-shaped, with no cross walls: each strand is a single cell.',
+A91:'Axial parenchyma strands of two cells. Count the cells of a single strand in tangential or radial section.',
+A92:'Axial parenchyma strands of 3–4 cells. Count the cells of a single strand in tangential or radial section.',
+A93:'Axial parenchyma strands of 5–8 cells. Count the cells of a single strand in tangential or radial section.',
+A94:'Axial parenchyma strands of more than 8 cells. Count the cells of a single strand in tangential or radial section.',
+A96:'All rays one cell wide. Judge on the tangential section, not on the cross-section.',
+A97:'Rays up to 3 cells wide, the usual narrow condition. Use together with 96 when uniseriate rays also occur.',
+A98:'The larger rays are commonly 4 to 10 cells wide (tangential section).',
+A99:'The larger rays are commonly more than 10 cells wide (tangential section).',
+A100:'The multiseriate part is as wide as the uniseriate ends of the ray: the ray does not swell in the middle.',
+A101:'Many small rays packed so closely that, at low magnification, they look like one large ray, separated by strips of fibres (as in Alnus and Carpinus).',
+A102:'Rays taller than 1 mm in the tangential section. Use a calibrated scale.',
+A103:'Two distinct classes of rays, large and small, without intermediate sizes (as in oaks).',
+A110:'Larger, taller cells on the flanks of multiseriate rays, seen in the tangential section. Do not use it as a first line of approach; it is often indistinct.',
+A118:'All rays arranged in horizontal tiers on the tangential surface. Judge on the tangential section, not on the radial one.',
+A119:'Low rays in tiers, high rays not (tangential section).',
+A120:'Axial parenchyma strands and/or vessel elements in horizontal tiers (tangential section).',
+A121:'Fibres in horizontal tiers (tangential section).',
+A122:'Rays and/or axial elements storied in an irregular way (tangential section).',
+A136:'Any prismatic (rhombic or octahedral) crystal of calcium oxalate. Best seen under polarised light; for the position of the crystals use 137–143 (radial section).',
+A13:'Single round or oval opening in the end wall of the vessel element. Check at least 25 vessel elements in radial section.',
+A14:'Perforation with transverse bars like a ladder. It is the general class: record it with one of 15–18 for the number of bars.',
+A15:'Scalariform perforations with 10 or fewer bars. Record with 14.',
+A16:'Scalariform perforations with 10–20 bars. Record with 14; if the range runs over two classes, record both.',
+A17:'Scalariform perforations with 20–40 bars. Record with 14.',
+A18:'Scalariform perforations with 40 or more bars. Record with 14.',
+A19:'Reticulate, foraminate or other multiple perforation plates (several openings in one plate), not simple and not ladder-like.',
+A20:'Elongated intervessel pits arranged in a ladder-like series. Seen in radial or tangential surface view of the wall between two vessels.',
+A21:'Intervessel pits round or oval, arranged in horizontal pairs or rows (opposite).',
+A22:'Intervessel pits staggered in diagonal rows (alternate); when crowded they become polygonal, see 23.',
+A23:'Alternate intervessel pits crowded together so that they become hexagonal or polygonal in outline.',
+A24:'Intervessel pit diameter (horizontal) up to 4 µm. Measure several pits in surface view; the size of the pit chamber counts.',
+A25:'Intervessel pit diameter 4–7 µm. Measure several pits in surface view.',
+A26:'Intervessel pit diameter 7–10 µm. Measure several pits in surface view.',
+A27:'Intervessel pit diameter 10 µm or more. Measure several pits in surface view.',
+A29:'Pits lined with small projections of the secondary wall (vestures), in the chamber or aperture. Normally seen only with water mounts or SEM; encrusted material can mimic them. In charcoal under the light microscope record it only if clearly seen.',
+A30:'Vessel-ray pits with a distinct border, like the intervessel pits in size and shape, all over the ray cell. Look at the vessel-ray contact in radial section.',
+A31:'Vessel-ray pits with a reduced border, or simple, rounded or angular.',
+A32:'Vessel-ray pits with a reduced border, stretched horizontally (scalariform or ladder-like).',
+A33:'Vessel-ray pits of two sizes in the same ray cell: large ones next to small ones.',
+A36:'Fine ridges spiralling on the inner wall of the vessel element. It is the general class: record it with 37–39 when you can say where they are. Seen in radial or tangential section.',
+A37:'Helical thickenings along the whole body of the vessel element, not only at the ends.',
+A38:'Helical thickenings only in the tails (the narrow ends) of the vessel elements.',
+A39:'Helical thickenings only in the narrower vessel elements; the wide ones are smooth.',
+A60:'Imperforate cells that look like narrow vessel elements, with bordered pits, near the vessels. Use it only when they are common.',
+A62:'Fibres with distinct borders on the pits (chamber of at least 3 µm). Check in longitudinal sections.',
+A63:'Fibre pits common on both the radial and the tangential walls. Check in longitudinal sections.',
+A65:'Fibres divided by thin transverse walls (septa), seen in radial or tangential section. The septa are thin and unlignified and can be lost in charcoal: if you cannot see them, do not record absence.',
+A66:'Fibres without septa. Record together with 65 when the wood has both kinds of fibres.',
+A104:'All ray cells have their long axis radial (procumbent) in radial section.',
+A105:'All ray cells upright or square in radial section.',
+A106:'Body ray cells procumbent, with one row of upright or square marginal cells (radial section).',
+A107:'Body ray cells procumbent, with mostly 2–4 rows of upright or square marginal cells (radial section).',
+A108:'Body ray cells procumbent, with more than 4 rows of upright or square marginal cells (radial section).',
+A109:'Procumbent, square and upright cells mixed throughout the ray, with no marginal rows.',
+A112:'Ray cells with a perforation, usually on the side walls and connecting vessels on the two sides of the ray.',
+A137:'Prismatic crystals in upright or square ray cells. Look in radial section, with polarised light if possible.',
+A141:'Prismatic crystals in axial parenchyma cells that are not divided into chambers (radial section).',
+A138:'Prismatic crystals in procumbent ray cells. Look in radial section, with polarised light if possible.',
+A142:'Prismatic crystals in axial parenchyma cells divided into chambers (a crystal in each chamber).',
+A143:'Prismatic crystals in the fibres.',
+A154:'More than one crystal of about the same size per cell or chamber.',
+A156:'Crystals in enlarged cells, larger than the neighbouring ones (typical of raphides and styloids).',
+A150:'Acicular crystals: needle-like. Best seen with polarised light.',
+A151:'Styloids or other elongate crystals, often in enlarged cells.',
+A152:'Crystals of other shapes, mostly small (for instance crystal sand or cubic crystals).',
+// ---- SOFTWOODS (IAWA list for softwood identification, Richter et al. 2004) ----
+G40:'Rings with an abrupt structural change at the boundary (change in tracheid wall thickness and/or radial diameter). Occasional sporadic bands from drought or injury are false rings: do not count them as distinct boundaries. On a small fragment the boundary may be missing: leave empty.',
+G41:'Boundary vague, with gradual change, or not visible (typical of tropical and some subtropical conifers, and of young plantation pines). Record it only if you can see enough wood to judge.',
+G42:'Sharp step from thin-walled, wide earlywood tracheids to thick-walled, narrow latewood ones within the same ring (as in Larix, Pseudotsuga and the hard pines). Limited value: it varies in a single specimen. Use mature wood without compression wood.',
+G43:'Gradual passage from earlywood to latewood, with intermediate cells (most other softwoods, e.g. Picea, Abies, Cedrus). Very narrow rings from slow growth do not allow a reliable call between 42 and 43.',
+G53:'Small diamond-shaped air spaces between rounded tracheids, regular throughout the wood (as in Juniperus). Do not record the spaces of compression wood: there the latewood tracheids are rounded and the longitudinal wall shows spiral grooves.',
+G54:'Latewood tracheids with double radial wall thinner than the radial lumen diameter (soft pines). Measure it in the radial direction, do not judge by eye; do not record it on compression wood tracheids.',
+G55:'Latewood tracheids with double radial wall thicker than the radial lumen diameter (as in Larix, Pseudotsuga and many hard pines). Measure it in the radial direction, do not judge by eye; not on compression wood.',
+G72:'Axial parenchyma present: cells with dark contents and transverse end walls. Absent in Araucariaceae, Taxaceae and Sciadopitys; regular in Cupressaceae and most Podocarpaceae. In charcoal the dark contents may be lost: look for the short cells in longitudinal sections, over a broad area, as it can be absent in single rings.',
+G73:'Single strands or pairs of parenchyma scattered evenly through the whole ring (e.g. Taxodium, Podocarpaceae). Confirm in longitudinal section.',
+G74:'Parenchyma strands grouped in short tangential or oblique lines, mostly in the transition zone or latewood (Cupressaceae: Cupressus, Juniperus, Callitris…). Easy to see as dark cells in cross-section, but confirm the transverse end walls in longitudinal section. Can be absent in a given specimen.',
+G75:'Single parenchyma cells in the first row of the earlywood or the last row of the latewood, along the ring boundary (some Abies, Cedrus, Larix, Pseudotsuga, Tsuga, Sequoia). More frequent in juvenile wood.',
+G109:'Axial resin canals: rounded openings lined by epithelial cells, single or in pairs, mostly in the latewood in temperate climates. Only Keteleeria, Larix, Picea, Pinus and Pseudotsuga have normal canals. In toothpick-size charcoal they may be missing: look in the tangential section for fusiform rays with radial canals, which allow a provisional record.',
+G110:'Radial canals inside the rays (fusiform rays, seen in tangential section). Larix, Picea, Pinus and Pseudotsuga have both axial and radial canals; no conifer has radial canals only.',
+G111:'Large canals of irregular outline, often fused tangentially and with many epithelial cells, formed after injury. Also in taxa without normal canals (Abies, Tsuga; the canals of Cedrus are considered traumatic). Record only if sure: they are not diagnostic of the genus.',
+G116:'Epithelial cells around the canal thick-walled and rigid (Keteleeria, Larix, Picea, Pseudotsuga). They can be mixed with thin-walled cells in Larix and Picea. Check in cross-section.',
+G117:'Epithelial cells around the canal thin-walled (all Pinus). Tylosoids (cells growing into the canal) occur in Pinus and have no diagnostic value.',
+G76:'Transverse end walls of the axial parenchyma smooth (e.g. Callitris, Podocarpus, Thuja occidentalis). Look in tangential or radial section.',
+G77:'Transverse end walls irregularly thickened (characteristic of Chamaecyparis thyoides and Cryptomeria). Some irregular thickening also occurs in taxa with smooth walls: record only if clear.',
+G78:'Transverse end walls beaded or nodular (Taxodium, Calocedrus, many Juniperus, Thujopsis; also Abies, Cedrus, Pseudotsuga, Tsuga). More conspicuous in tangential section. Often obscured by resin.',
+G102:'Average ray height up to 4 cells (tangential section, rays with canals excluded). Do not measure on young stems: rays are lower there.',
+G103:'Average ray height 5 to 15 cells (tangential section, rays with canals excluded). Do not measure on young stems.',
+G104:'Average ray height 16 to 30 cells (tangential section, rays with canals excluded). Do not measure on young stems.',
+G105:'Average ray height more than 30 cells (as in Cedrus). Tangential section, rays with canals excluded.',
+G107:'All rays one cell wide; sporadic partly biseriate rays are tolerated. Tangential section, rays with canals excluded.',
+G108:'About 10% of the larger rays at least biseriate over nearly their full height (e.g. Sequoia, Cupressus macrocarpa). Tangential section, rays with canals excluded.',
+G118:'Crystals of calcium oxalate are rare in conifers, so a regular occurrence is diagnostic (prismatic in Abies and Picea, druses in Ginkgo). Best seen under polarised light. Specify the form with 119–121 and the cell with 122–124. Their absence means nothing.',
+G119:'Solitary rhombohedral or octahedral crystals, in Abies, Cedrus and some Picea usually in marginal and submarginal ray cells. Polarised light helps.',
+G120:'Druses: spherical crystal clusters with a star-shaped surface (Ginkgo biloba, in axial parenchyma).',
+G121:'Any other crystal form (e.g. small styloid or cubic crystals in the resin canal complex of some Pinus): need polarised light and at least ×500. Describe it in a comment.',
+G122:'Crystals in ray cells (usually the marginal and submarginal ones), seen in radial section.',
+G123:'Crystals in axial parenchyma cells.',
+G124:'Crystals in the cells around the resin canals (as in some soft pines). Very small: polarised light and high magnification needed.',
+G44:'Bordered pits on the radial walls of the earlywood tracheids in a single row: the commonest condition. Look at the whole tracheid length: occasional biseriate pits do not count as 45.',
+G45:'Bordered pits in two or more rows on the radial walls of the earlywood tracheids (Larix often biseriate; Sequoia, Taxodium, Taiwania; Araucariaceae). Local biseriate pits do not count.',
+G46:'Multiseriate pits side by side, in pairs (Larix, Sequoia, Taxodium, Taiwania). Earlywood radial walls.',
+G47:'Multiseriate pits staggered and crowded, polygonal (Araucariaceae). Cedrus and Keteleeria may tend to alternate but have larger, round pits. Earlywood radial walls.',
+G48:'Resin plugs in heartwood tracheids, regular in Agathis and Araucaria, best seen in longitudinal section. Thin plates may resemble septa of hardwood fibres, but they are not birefringent under polarised light. Residues on archaeological wood (tar, resin, peat, iron oxides) are not wood features: disregard them.',
+G50:'Mean tracheid length under 3000 µm (e.g. Taxus). Needs maceration: rarely feasible on charcoal.',
+G51:'Mean tracheid length 3000–5000 µm (e.g. Larix). Needs maceration; many softwoods overlap two classes. Rarely feasible on charcoal.',
+G52:'Mean tracheid length over 5000 µm (e.g. Araucaria). Needs maceration: rarely feasible on charcoal.',
+G56:'Torus: the thickened centre of the pit membrane, seen as a disc in unaspirated earlywood pits. Best on fresh wood stained in sections; in charcoal the membrane is usually lost, so record it only if clearly seen.',
+G57:'Torus with an indented margin, a characteristic of Cedrus. Record only when well developed: decayed wood can look scalloped. Sporadic occurrence goes in a comment.',
+G58:'Thickening bars (margo straps) radiating from the torus, best in phase contrast (Tsuga, Widdringtonia, Lagarostrobos). Record it only when clearly visible.',
+G59:'Local notches in the outer border of the bordered pit (e.g. Taiwania, Sequoia, Cryptomeria, Torreya). Do not confuse them with the eroded pits of bacterial or fungal decay, which affect the whole pit.',
+G60:'Small warts on the inner wall of the tracheids. Only coarse warts are visible in the light microscope (Callitris, Actinostrobus); otherwise SEM is needed. Not usable on most charcoal.',
+G61:'Ridges on the inner wall of the tracheids; specify with 62–68. Do not confuse them with the steep spiral grooves of compression wood, with the helical pattern of soft-rot cavities, or with spiral etching of weathered wood, all frequent in archaeological material.',
+G62:'Helical thickenings well developed across the whole ring (Taxus, Torreya, Cephalotaxus, Amentotaxus). Longitudinal section.',
+G63:'Helical thickenings well developed in the earlywood but poor or missing in the latewood (Pseudotsuga). Longitudinal section.',
+G64:'Helical thickenings well developed in the latewood but poor or missing in the earlywood (some Picea, Larix potaninii). Longitudinal section.',
+G65:'Helical thickenings single (Taxus, Pseudotsuga).',
+G66:'Helical thickenings in pairs, occasionally triplets (Torreya, Amentotaxus).',
+G67:'More than 120 coils per axial mm (Pseudotsuga, Picea smithiana). Count in earlywood, radial section, in the optical section of the tangential wall.',
+G68:'Fewer than 120 coils per axial mm (Taxus 40–80, Torreya 80–100). Count in earlywood, radial section, in the optical section of the tangential wall.',
+G69:'Helical thickenings in the ray tracheids of mature wood (e.g. Pseudotsuga japonica, Picea abies). Do not confuse them with dentations (82). Radial section.',
+G70:'Helical thickenings in the ray tracheids rare (Pseudotsuga menziesii, Larix kaempferi). Radial section.',
+G71:'Pairs of horizontal ridges above and below each bordered pit pair, like awnings in tangential view: mainly Callitris. Radial and tangential section.',
+G79:'Ray tracheids: cells with bordered pits at the upper and lower margins of the ray. Regular in Pinaceae with resin canals, in Cedrus and Tsuga; very rare in Abies, Pseudolarix, Sequoia. Look for bordered pits in the common end walls of marginal cells. In charcoal the pit borders can be distorted or hidden by decay.',
+G80:'Rays only of parenchyma cells: ray tracheids absent or very rare (most Cupressaceae, Taxodium, Abies). Check carefully before you record absence, especially in decayed or charred wood.',
+G81:'Ray tracheid walls smooth and thin (soft pines, Pinus sect. Strobus). Radial section.',
+G82:'Ray tracheid walls with tooth-like protrusions (Pinus sect. Sylvestris and Ponderosa, e.g. P. sylvestris, P. nigra, P. pinaster; weaker in sect. Sula, e.g. P. halepensis). Do not confuse them with helical thickenings of Picea or Larix.',
+G83:'Ray tracheid walls with numerous pointed teeth joined by transverse ridges, giving a net-like look (Pinus sect. Taeda, the southern yellow pines).',
+G84:'Ray tracheid pit borders thickened and angular, or with dentate “horns”, with narrow pit openings (Picea) versus large, wide openings (Larix). Used to separate Picea from Larix. Radial section.',
+G85:'End walls of ray parenchyma thin, with few or no pits: most conifers. Radial section.',
+G86:'End walls of ray parenchyma distinctly pitted (nodular): Abies, Larix, Picea, Tsuga, Pinus sect. Strobus, some Juniperus and Calocedrus. Record only when well developed.',
+G87:'Upper and lower walls of ray parenchyma smooth: most conifers. Radial section.',
+G88:'Horizontal walls of ray parenchyma distinctly pitted (Abies, Cedrus, Larix, Pseudotsuga, Tsuga…). Record only when well developed.',
+G89:'Small pit-like hollows where the horizontal ray wall meets the vertical end wall. Present in all conifer families but Araucariaceae; poorly developed in Cedrus and Pinus. Use with great care: not when they are poorly defined or rare. Clear sections of extraneous matter first.',
+G90:'Window-like: 1–2 large, simple or apparently simple pits filling nearly the whole cross-field (Pinus sect. Sylvestris and Strobus). Earlywood, radial section. In compression wood the pit apertures change.',
+G91:'Pinoid: 1–6 pits, small to fairly large, simple or with reduced borders, often irregular (Pinus other than the window-like type). Earlywood, radial section.',
+G92:'Piceoid: borders much wider than the narrow, slit-like, often extended aperture (Larix, Picea, Pseudotsuga, Tsuga, Cedrus). Beware compression wood. Earlywood, radial section.',
+G93:'Cupressoid: elliptical aperture inside the border and clearly narrower than it (most Cupressaceae except Thuja; some Podocarpaceae and Taxaceae). Intergrades with piceoid and taxodioid.',
+G94:'Taxodioid: large, oval to round aperture, wider than the border at its widest point (former Taxodiaceae, Thuja, Abies, Cedrus). Intergrades with cupressoid.',
+G95:'Araucarioid: cupressoid pits in alternate rows of 3 or more, crowded and polygonal. Only Araucariaceae.',
+G97:'1–2 large window-like pits per cross-field (earlywood). Count at least 25 cross-fields; use the commonest number.',
+G98:'1–3 pits per cross-field (earlywood). Count at least 25 cross-fields; use the commonest number.',
+G99:'3–5 pits per cross-field (earlywood; e.g. Pinus sect. Ponderosa and Sula, Sequoia, Taxodium). Count at least 25 cross-fields; use the commonest number.',
+G100:'6 or more pits per cross-field (earlywood). Count at least 25 cross-fields; use the commonest number.'
+};
+const HT_SEC={trv:'Cross section (TRV)',tan:'Tangential section (TAN)',rad:'Radial section (RAD)'};
+// sezioni delle liste del form in cui compare un codice (fumetti fuori dai pannelli, es. Reverse Lookup)
+function iawaSecsData(c){const D={trv:[TRV_DATA_A,TRV_DATA_G],tan:[TAN_DATA_A,TAN_DATA_G],rad:[RAD_DATA_A,RAD_DATA_G]};return IAWA_PFX.filter(p=>D[p].some(a=>a.some(g=>g.d.some(i=>i.c===c))));}
+function htEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function helpText(el){
   for(const [sel,t] of HELP){
     if(el.matches(sel)){
       if(t!=='__IAWA__') return t;
       const c=el.getAttribute('data-code');const lbl=(CMP_IAWA_LABEL&&CMP_IAWA_LABEL[c])||'';
-      return `IAWA ${codeDisplay(c)}: ${lbl}. Click once = present (in Absent mode: absent). Click again = not assessed (empty). D = diagnostic.`;
+      const body=HELP_IAWA[c]||'';const card=el.closest('.sec-card');let sk=card&&/^card-(trv|tan|rad)$/.test(card.id)?card.id.slice(5):'';
+      let secLbl=sk?HT_SEC[sk]:'';
+      if(!card){const ss=iawaSecsData(c);if(ss.length===1){sk=ss[0];secLbl=HT_SEC[sk];}else if(ss.length) secLbl=ss.map(x=>x.toUpperCase()).join(' · ');}
+      const ttl=lbl?lbl.charAt(0).toUpperCase()+lbl.slice(1):'';
+      return '\u0001'+sk+'\u0001'+`<div class="ht-head"><span class="ht-code">IAWA ${htEsc(codeDisplay(c))}</span>${secLbl?`<span class="ht-sec">${secLbl}</span>`:''}</div><div class="ht-title">${htEsc(ttl)}</div>`+(body?`<div class="ht-body">${htEsc(body)}</div>`:'');
     }
   }
   return '';
@@ -5078,7 +5513,10 @@ function setHelp(on){
     if(!el){tip.classList.remove('show');return;}
     const t=helpText(el);if(!t){tip.classList.remove('show');return;}
     if(el.title){el.dataset.helpTitle=el.title;el.title='';} // niente doppio fumetto
-    tip.textContent=t;tip.classList.add('show');
+    tip.className='';
+    if(t.charAt(0)==='\u0001'){const p=t.split('\u0001');tip.innerHTML=p[2];if(p[1]) tip.classList.add('sec-'+p[1]);}
+    else tip.textContent=t;
+    tip.classList.add('show');
   });
   document.addEventListener('mousemove',e=>{
     if(!helpOn||!tip.classList.contains('show')) return;
@@ -5091,6 +5529,11 @@ function setHelp(on){
   setHelp(helpOn);
 })();
 
+// QUICK / DEEP analysis level: view only, the CSV schema is unchanged
+function setLevel(q){document.body.classList.toggle('quick',!!q);const b=document.getElementById('h-btn-level');if(b)b.textContent=q?'⚡ QUICK on':'⚡ Quick';try{localStorage.setItem('af_level',q?'quick':'deep');}catch(e){}}
+function toggleLevel(){setLevel(!document.body.classList.contains('quick'));}
+document.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='q'||e.key==='Q')){e.preventDefault();toggleLevel();}});
+document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('af_level')==='quick')setLevel(true);}catch(e){}});
 </script>
 
 <!-- ============================================================

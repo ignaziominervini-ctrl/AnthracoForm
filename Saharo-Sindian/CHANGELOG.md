@@ -3,6 +3,29 @@
 All notable changes to AnthracoForm are documented here.
 This project follows simple incremental versioning (v1.0, v1.1, ...).
 
+## [v1.6] - 2026-12-01
+
+### Added
+- **Quick analysis**: a ⚡ Quick button in the header (Alt+Q) hides the IAWA bar and panels, the N_iawa boxes, the photos and the observed sections, for a fast determination without recording every feature. It is only a view: the CSV schema is unchanged (the IAWA columns of a quick record stay empty, i.e. not assessed) and quick and complete records can be mixed in the same file. The choice is remembered by the browser
+- **Fragility** pill group, after fracture type (column `fragility`): `fragile` = the fragment crumbles when broken and clean sections are hard to obtain; `hard` = it snaps cleanly, with flat faces at the first attempt; empty = normal fragment. Recorded per fragment, independently of size fraction. Not shown in the reports and summaries
+- PDF reports: a fourth choice, **Whole assemblage**, summarises every record of the open file in one A4 report: composition (fragments, identified, undetermined, taxa, SU), taxa with percentage and ubiquity, taxa × SU matrix (on landscape pages, in blocks of SU; the totals of the page and of the whole assemblage are given both in the last column and in the last rows), channels and SU (tables split over pages that are always filled), diversity and fragmentation indices by SU (HF+LF: Shannon H′, Simpson 1−D, Pielou J, Gini, Fr/Pr), discovery curves (TDC of the site, saturation curve of each SU, CDC of the DS), ecological composition, taphonomy and fracture type by channel, morphology and, optionally, a photo atlas (the best-documented fragment of each taxon, TRV, TAN and RAD; needs the photo folder). In the taxa table, a taxon without a family in the CSV (e.g. *Tamarix* sp.) takes it from the regional dictionary. Only fragments with a taxon enter the taxa and the curves (no undetermined, cf. or A/B)
+- Browser tab icon: a small black square with vessels and rays as seen in transverse section, built into the file (no internet needed), so the form is easy to find among the open tabs
+
+### Changed
+- Help bubbles (💡 Help): the IAWA feature bubbles are rewritten. Each shows the code, the section to look at (TRV, TAN or RAD), the feature name and a short practical note on how to recognise it and what to avoid in charcoal (angiosperm codes after Wheeler et al. 1989, IAWA Bulletin n.s. 10(3); softwood codes after Richter et al. 2004, IAWA Journal 25(1)). The sentence on how to tick and on D is removed (it is in the guide). New, lighter look for all bubbles; TDC, CDC and SU Summary buttons now have the same bubble instead of the browser tooltip
+- Left column of the form: the coloured dots next to twig, pith, bark, reaction wood and curvature and the yellow dot of the photo status are removed. Each group has its own colour when ticked: taphonomy red, morphology green (curv too, before blue), observed sections blue, photo status purple (before blue, like the sections)
+- The IAWA feature lists of the TRV, TAN and RAD panels fill the whole height of the panel; before, they stopped at a fixed height and left an empty space at the bottom
+- IAWA Reverse Lookup: the IAWA codes (selected codes; matching, absent in taxon and in taxon, not checked lists) show the same 💡 Help bubble as the features of the form (code, section, feature name and practical note) instead of the browser tooltip with the name only, which is removed (with 💡 Help off nothing appears, as in the form); a code listed in two sections shows both. The bubbles are now visible in every tab, not only in the Form
+- **KEEP** (padlock row): when an existing record is opened, KEEP now fills only the fields that are empty in that record (e.g. operator, microscope, magnification, channel of fragments entered without them); a value already recorded is never overwritten, and the filled value is saved only if the record is saved. Before, KEEP acted only on new records
+- CSV schema v1.6: 224 columns (45 descriptive), with `fragility` after `fracture_type`. CSV files saved with earlier versions import unchanged; the missing columns are added, empty (not recorded), at the next save. Data dictionary: S1 v1.6
+- Fraction, fracture type and fragility are kept together on the same row of the form (they wrap as one block on narrow windows)
+- The header, the file bar and the tab bar stay fixed at the top of the window while the page scrolls
+- Ticked boxes (KEEP, wood type, channel, fraction, fracture type, cf., IAWA features, selected row of the saturation panel) are a stronger green, with bold text
+
+### Fixed
+- The up/down arrows (spin buttons) of the `id det.` and `id samp.` fields are really removed in Chrome (the earlier rule did not take effect)
+- Discovery and saturation curves (TDC, CDC, HF+LF): a determination at genus level ("Tamarix sp.") no longer counts as one more taxon when a species of the same genus (e.g. *Tamarix aphylla*) is already on the curve; a genus-level determination counts only if no species of that genus is present. The counts of taxa and the HF+LF seed of the CDC follow the same rule
+
 ## [v1.5] - 2026-11-01
 
 ### Added

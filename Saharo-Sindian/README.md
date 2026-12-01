@@ -37,6 +37,7 @@ called Sindh.
   required absent (3, absent and diagnostic) or not assessed (empty), as in the p/a/r/e searches of InsideWood
 - Taphonomic alterations (among them xylophagous activity and fungal hyphae) and morphology
   (twig, pith, bark, reaction wood, measurable ring curvature) recorded for each fragment
+- **Quick analysis** (⚡ button in the header, or Alt+Q): a faster view of the form for those who identify the taxa without recording every IAWA feature; it hides the IAWA panels, the photos and the observed sections. Only the view changes: the CSV is the same, and quick and complete records can be mixed in a file
 - Help mode for new users: an explanation appears when the mouse rests on any element
   (can be switched off)
 - Taxon determination with a customisable taxa dictionary (auto-fill of family and
@@ -53,7 +54,7 @@ called Sindh.
 - SU summary and whole-assemblage views, including the ecological composition
 - Quick record lookup by SU or id_det, for editing existing records
 - Photographs linked from a project photo folder (several per section; Chrome, Edge)
-- A4 PDF reports of one record, of a taxon or of a provisional type, with all their photographs;
+- A4 PDF reports of one record, of a taxon or of a provisional type, with all their photographs, and of the whole assemblage (composition, taxa, ubiquity, taxa × SU, diversity indices, discovery curves, taphonomy, photo atlas);
   export of publication-ready figures (B&W, 170 mm, 300 DPI)
 - CSV import/export compatible with R workflows
 
@@ -70,7 +71,7 @@ it with Download CSV.
 If you use AnthracoForm in your research, please cite it as:
 
 > Minervini, I. (2026). *AnthracoForm: Offline single-file tool for anthracological
-> determination and analysis* (v1.5). Zenodo.
+> determination and analysis* (v1.6). Zenodo.
 > https://doi.org/10.5281/zenodo.20487673
 
 ## Authors
