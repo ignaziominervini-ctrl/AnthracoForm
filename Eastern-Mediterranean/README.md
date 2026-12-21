@@ -34,20 +34,42 @@ called Lebanon.
 - Help mode for new users: an explanation appears when the mouse rests on any element
   (can be switched off)
 - Taxon determination with a customisable taxa dictionary (auto-fill of family and
-  ecology)
+  ecology; both set to undetermined for undetermined fragments)
+- Required fields, set by the protocol (in the AnthracoForm protocol: sample, site, SU, wood type, channel, fraction, fracture type, family, eco): an
+  empty one turns red and the record is not saved; records of older files show their empty
+  required fields in red when opened
 - IAWA reverse lookup, dichotomous key and taxon comparison against the reference
-  database of the module; the comparison also offers the provisional types of the open file
+  database of the module; the comparison also offers the morphological types of the open file
 - Automatic saturation (taxon accumulation) curves per stratigraphic unit (SU), or per SU
   and context when the context is filled in, as in
-  Kabukcu & Chabal (2021): indeterminate, *cf.* and "/" determinations stay out of the
-  curves
+  Kabukcu & Chabal (2021), counting the rank that is certain: *Genus* cf. *species* counts as
+  *Genus* sp., while indeterminate, cf. *Genus* and "/" determinations stay out of the curves
+- Morphological types (type_1 … type_20) for woods recognised but not yet named: on a
+  genus-level determination they count as taxa of their own in the curves, and they are
+  resolved in one step when identified
 - Saturation panel in the form: the curve of the current fragment drawn up to the next step,
   with taxa and fragments on the HF+LF and DS curves of the SU and on the HC curve of the site
-  (steps at 100, 200, 250, 300 and 400 fragments)
+  (steps of the protocol; 100, 200, 250, 300 and 400 fragments in the AnthracoForm protocol) and the flat stretch at the end of the curve
+  (50 fragments without new taxa in the AnthracoForm protocol)
 - SU summary and whole-assemblage views, including the ecological composition
 - Quick record lookup by SU or id_det, for editing existing records
-- Photographs linked from a project photo folder (several per section; Chrome, Edge)
-- A4 PDF reports of one record, of a taxon or of a provisional type, with all their photographs, and of the whole assemblage (composition, taxa, ubiquity, taxa × SU, diversity indices, discovery curves, taphonomy, photo atlas);
+- Photographs of the fragments linked from a folder chosen once (📷 *Charcoal photos*), wherever it is (several per section; Chrome, Edge);
+  those whose name has section and fragment (`…_TRV_ID032_1.jpg`) are found by themselves
+- Reference collection photos read from a folder chosen once (🖼 *Ref photos*), wherever it is: one file per photo named
+  `Genus_species_TRV_01.jpg`, `…_TAN_01.jpg`, `…_RAD_01.jpg`): shown in the taxon comparison, beside the determination, in the
+  reverse lookup and at the end of the key; a viewer puts up to three taxa side by side, one section at a time, at 100% on a
+  click. The folder is only read (Chrome, Edge)
+- Photos of the site fragments, from the records of all the sites, in the same places as the reference photos: always marked
+  (*COLLECTION*, or site and number of the fragment), collection first; with one taxon the viewer puts the two side by side
+- **Start screen**: data (new or existing CSV), protocol and photo folders, then the form
+- **Editable protocol** (⚙ *Protocol*): the AnthracoForm protocol of the laboratory (S3) is the default; up to three
+  custom protocols set the sieves (and so the fractions), the channels in use, the steps of the curves, the flat stretch
+  and the required fields. Every record stores the protocol it was made with (column `protocol`); opening a file brings
+  its protocols back, and a window warns if the file was saved with a protocol other than the one in use. The reports
+  give the protocols of their records, with a summary and the references
+- Accessibility (button *Aa*): four visions (standard, sunlight, low vision, colour-blind) and four themes of colours and
+  font, the same as in FLOAT and shared with it; every text at least 4.5:1 on its background
+- A4 PDF reports of one record, of a taxon or of a morphological type, with all their photographs, and of the whole assemblage (composition, taxa, ubiquity, taxa × SU, diversity indices, discovery curves, taphonomy, photo atlas);
   export of publication-ready figures (B&W, 170 mm, 300 DPI)
 - CSV import/export compatible with R workflows
 
@@ -62,12 +84,15 @@ save). No server, no dependencies, no internet connection
 needed. In browsers without file access, open an existing file with Open CSV and save
 it with Download CSV.
 
+To try it without data of your own, the folder [`demo/`](../demo) has three invented sites and real
+photographs of *Tamarix aphylla* (reference collection and one archaeological fragment); its README says what to do.
+
 ## How to cite
 
 If you use AnthracoForm – Eastern Mediterranean (Lebanon) in your research, please cite it as:
 
 > Minervini, I. (2026). *AnthracoForm – Eastern Mediterranean (Lebanon): Offline
-> single-file tool for anthracological determination and analysis* (v0.8).
+> single-file tool for anthracological determination and analysis* (v0.16).
 > Zenodo. https://doi.org/10.5281/zenodo.20487673
 
 ## Authors

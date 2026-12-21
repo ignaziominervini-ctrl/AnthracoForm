@@ -1,0 +1,29 @@
+id_samp,site_code,year,trench,su,context,type_samp,vol_samp,date_samp,operator_samp,action,interpretation,description_samp_fieldwork,note_samp,flotation_date,operator_flotation
+1,DEMO2,2025,-,1,-,VOL,20,2025-02-23,Luca,deposit,occupation floor,dark silt with burnt clay,-,2025-02-26,Anna
+2,DEMO2,2025,-,1,-,HC,-,2025-02-14,"Anna, Luca",deposit,dump,brown compact silt,-,-,-
+3,DEMO2,2025,-,1,-,HC,-,2025-02-14,Anna,deposit,occupation floor,"loose sandy silt, some ash",-,-,-
+4,DEMO2,2025,-,2,-,VOL,20,2025-02-27,Luca,deposit,levelling fill,dark silt with burnt clay,-,2025-03-05,Anna
+5,DEMO2,2025,-,2,-,HC,-,2025-02-26,"Anna, Luca",deposit,occupation floor,dark silt with burnt clay,-,-,-
+6,DEMO2,2025,-,3,-,VOL,10,2025-02-13,Luca,deposit,levelling fill,"loose sandy silt, some ash",-,2025-02-18,Anna
+7,DEMO2,2025,-,3,-,HC,-,2025-02-20,Luca,deposit,levelling fill,brown compact silt,-,-,-
+8,DEMO2,2025,-,4,-,VOL,40,2025-02-24,Luca,deposit,occupation floor,"loose sandy silt, some ash",-,2025-02-26,Anna
+9,DEMO2,2025,-,4,-,HC,-,2025-02-11,Anna,deposit,occupation floor,"loose sandy silt, some ash",-,-,-
+10,DEMO2,2025,-,5,-,VOL,20,2025-02-10,Luca,deposit,dump,"loose sandy silt, some ash",-,2025-02-11,Luca
+11,DEMO2,2025,-,5,-,HC,-,2025-02-14,"Anna, Luca",deposit,collapse,grey ashy silt with charcoal,-,-,-
+12,DEMO2,2026,-,6,-,VOL,20,2026-02-23,Anna,deposit,dump,"loose sandy silt, some ash",-,2026-02-25,Anna
+13,DEMO2,2026,-,6,-,HC,-,2026-02-10,Anna,deposit,occupation floor,grey ashy silt with charcoal,-,-,-
+14,DEMO2,2026,-,6,-,HC,-,2026-02-05,Anna,deposit,levelling fill,"loose sandy silt, some ash",-,-,-
+15,DEMO2,2026,-,7,-,VOL,40,2026-02-16,Anna,deposit,collapse,"loose sandy silt, some ash",-,2026-02-22,Anna
+16,DEMO2,2026,-,7,-,HC,-,2026-02-10,"Anna, Luca",deposit,dump,grey ashy silt with charcoal,-,-,-
+17,DEMO2,2026,-,7,-,HC,-,2026-02-10,"Anna, Luca",deposit,levelling fill,"loose sandy silt, some ash",-,-,-
+18,DEMO2,2026,-,8,-,VOL,40,2026-02-17,Anna,deposit,dump,"loose sandy silt, some ash",-,2026-02-21,Anna
+19,DEMO2,2026,-,8,-,HC,-,2026-02-16,Anna,deposit,occupation floor,dark silt with burnt clay,-,-,-
+20,DEMO2,2026,-,8,-,HC,-,2026-02-06,"Anna, Luca",deposit,collapse,grey ashy silt with charcoal,-,-,-
+21,DEMO2,2026,-,9,-,VOL,40,2026-02-19,"Anna, Luca",deposit,occupation floor,"loose sandy silt, some ash",-,2026-02-22,Anna
+22,DEMO2,2026,-,9,-,HC,-,2026-02-22,Luca,deposit,occupation floor,dark silt with burnt clay,-,-,-
+23,DEMO2,2025,-,2,1,STR,5,2025-02-13,Luca,deposit,hearth,"fill of a small hearth, much charcoal",-,2025-02-15,Luca
+24,DEMO2,2026,-,8,fireplace,STR,8,2026-02-14,Luca,deposit,fireplace,ash and charcoal of a fireplace,-,2026-02-20,Anna
+25,DEMO2,2025,-,2,-,C14,-,2025-02-22,"Anna, Luca",deposit,occupation floor,single fragment picked for dating,-,-,-
+26,DEMO2,2025,-,5,-,C14,-,2025-02-19,Anna,deposit,collapse,single fragment picked for dating,-,-,-
+27,DEMO2,2026,-,8,-,C14,-,2026-02-12,Anna,deposit,occupation floor,single fragment picked for dating,-,-,-
+28,DEMO2,2025,-,5,-,DS,-,2025-02-14,Luca,deposit,occupation floor,"dry sieving, 4 mm mesh",-,-,-

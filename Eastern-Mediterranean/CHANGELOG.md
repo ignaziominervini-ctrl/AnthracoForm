@@ -4,6 +4,144 @@ All notable changes to AnthracoForm – Eastern Mediterranean (Lebanon), formerl
 This project follows simple incremental versioning; v0.x are pre-release builds,
 to be promoted to v1.0 once validated on real assemblages.
 
+## [v0.16] - 2026-12-21
+
+### Added
+- **Start screen**, at every start: *1 Data* (New CSV, Open CSV), *2 Protocol*, *3 Photos* (optional), then *Open the form*. The data come first because a file brings its own protocol. Under each step the screen shows where things stand (file and records, summary of the protocol, folders ✓). The welcome message is part of it and can be hidden for good (×); a click on the title *AnthracoForm* brings the screen back
+- **Editable protocol** (⚙ *Protocol*). The AnthracoForm protocol (the protocol of the laboratory, S3) is the default and cannot be changed. Beside it, up to three custom protocols (*Custom 1–3*), each with a name, a reference, the sieves (the fractions are built from them: 6 5 4 3 → >6, 6–5, 5–4, 4–3, stored as `gt6`, `6to5`…), the channels in use, the steps of the saturation curves, the flat stretch that closes a curve and the required fields (site and SU always are). Every valid change is applied to the form at once and kept in the browser; a wrong value is not applied, and the window says why
+- **Column `protocol`**, last in the CSV: every record is saved with the protocol in use, `AnthracoForm protocol` or the whole definition of a custom one, readable (`Lab X | sieves 6/5/4/3 | channels HF/LF/HC | steps 50/100 | flat 100 | required site_code/su/… | ref …`). A record already saved keeps its own protocol when the one in use changes
+- **The protocol of the file at opening**: the custom protocols saved in a file come back into the three places, on any computer. If the file was saved with a protocol other than the one in use (its last record), a window shows the two side by side and asks which one to use; records without a protocol can be marked with the chosen one (the file is then saved). If the three places are taken, the window says that the protocol of the file could not be loaded
+- **Stop rule beside the curves**: the panel and the curve windows show the flat stretch at the end of each curve (`flat 23/50`) and *stop rule met* when it is reached. The form never stops the recording: the decision stays with the analyst
+- **Protocol in the reports**: the assemblage report names on its first page the protocols of its records, and on its last page gives each of them with its parameters, its number of records and its references; the record sheet names the protocol of the record
+
+### Changed
+- File bar: *New CSV*, *Open CSV*, 🖼 *Ref photos* (reference collection), 📷 *Charcoal photos* (photographs of the fragments), ⚙ *Protocol*. The photo buttons keep their names; ✓ says that the folder is connected, and its name is in the tooltip
+- The buttons of the fractions and of the channels, the stop rule and the required fields follow the protocol in use; a fraction or a channel of a record that is not in the protocol in use is shown dashed
+- The welcome window is now part of the start screen; *don't show again* is gone
+
+### Removed
+- **Data folder** (📁) and the menu of the sites. With them went the sample of the record read from `SITE_samplings.csv`, the opening of a site from FLOAT (`…html#site=`) and the photos in `SITE/photos`; the photos come from 📷 and 🖼. They stay in the copy of AnthracoForm distributed with FLOAT
+
+### Notes
+- CSV schema v1.8: 225 columns, `protocol` added last. Files of the schema v1.7 open as before; their records have an empty `protocol` until they are saved again, or marked when the file is opened
+
+### Documentation
+- Data dictionary S1 v1.8 (column `protocol`). User guide S2 v1.15: start screen, file bar, protocol window, protocol of the file, stop rule, protocol in the reports; the data folder is no longer described. Protocol S3: what is editable in the form, and the stop rule shown beside the curves. Demo S4: the files of the three sites carry their protocol, DEMO3 a custom one
+
+## [v0.15] - 2026-12-19
+
+The first version published on its own since v0.9. It gathers the changes made from v0.10 to v0.14 in the copy of AnthracoForm
+that is distributed with FLOAT (*Field and Laboratory Offline Archaeobotany Toolkit*, https://doi.org/10.5281/zenodo.25396233), listed below, without the map of the taxon.
+
+### Added
+- **Reference photos folder** (🖼 *Reference photos* in the file bar): the folder of the photographs of the reference collection can be connected on its own, wherever it is on the computer. It is chosen once and remembered by the browser, like the photo folder. It may be the folder that holds the photos (also in sub-folders, two levels), or one that holds `charcoals/Eastern-Mediterranean/` or `Eastern-Mediterranean/` (`Ref_collection`, `_REF`…): then the folder of the region of the module is read. Without it the collection is looked for inside the data folder, as before; when both are there, the connected folder is used. If the folder is renamed or moved, the button and a message say so
+- **Photos of the fragments recognised by their name also in the photo folder** (📷): before, only in `<SITE>/photos` of the data folder. A CSV opened by hand, or a site without its own folder `photos`, now gets them from the 📷 photo folder (two levels of sub-folders). There a name that begins with a site code (`ABC_SU11_HC_TRV_ID032_1.jpg`) is only for the records of that site; the folder of the site is looked at first, and a photo found in both is listed once
+- So the three things can be kept in three different places: the CSV file (*Open CSV*), the photos of the fragments (📷) and the reference photos (🖼). With a data folder that holds them all, nothing changes
+- **Alt+click** on 📷, 🖼 or 📁 forgets that folder
+- Help bubbles for 🖼 and for what is new in 📷 and 📁
+
+### Changed
+- The file bar goes to a second line when the window is narrow or the names of the folders are long, instead of squeezing the name of the file
+
+### Removed
+- **Map of the taxon** (🗺, v0.13): not in this version. It reads the tables of the database of sites written by FLOAT (`_DB_data`), so it stays in the copy of AnthracoForm distributed with FLOAT; a map that reads a plain table of coordinates is planned
+
+### Notes
+- CSV schema unchanged (v1.7, 224 columns): a file saved by this version is identical, byte for byte, to the one saved by v0.14
+- A demo folder (`demo/`) with invented data and real photographs of *Tamarix aphylla*, of the reference collection and of one archaeological fragment, shows the photographs at work
+
+### Documentation
+- User guide S2 v1.14: data folder and site menu, sample of the record, vision and theme (*Aa*), the two photo folders, photos recognised by their name, reference photos and photo viewer. Protocol S3: hand-collected charcoal of Phase 0, up to 10 fragments per SU longer than 4 mm, completed with fragments longer than 2 mm. Data dictionary S1 unchanged (v1.7)
+
+## [v0.14] - 2026-12-17
+
+### Added
+- **Photos recognised by their name**: a photo of the folder `<SITE>/photos/charcoals/` (or `<SITE>/photos/`) whose name says the section and the fragment, e.g. `ABC_SU11_HC_TRV_ID032_1.jpg` (TRV, fragment 32), is shown with its record, in *Compare Taxa*, in the viewer and in the reports, also when nobody has written it in the record. If the name has an SU, it must be that of the record. A photo put in the folder while its record is open appears when you come back to the window. These names are in italics and are written in the record the next time it is saved
+- Photos of the folder that match no record (no section or no ID in the name, or an ID or SU that is not that of a record) are counted and named in *Compare Taxa*
+
+### Notes
+- CSV schema unchanged (v1.7, 224 columns). Opening and browsing the records writes nothing
+
+## [v0.13] - 2026-12-17
+
+### Added
+- **Map of the taxon**, only in the copy distributed with FLOAT (not in the version published on its own: see v0.15) (🗺 beside *det*, with the number of sites; also on the cards of the *IAWA Reverse Lookup*): the sites where the taxon was found, nearer the stratigraphic units, and the points where it grows today. It reads the tables of the database in the data folder (`_DB_data`: 01_site, 03_su, 04_context, finds_site, finds_su, finds_context, curr_veg), the same that QGIS reads, and never writes them; without those tables the button is not there
+  - *cf.* and the species are shown together (the list says which is which); *whole genus* adds the other species of the genus; finds without coordinates are counted and stay in the list
+  - a click on a place shows its finds (type of remain, N, reference); *n SU* goes near the site; *Save PNG* saves the map
+  - offline: base map Natural Earth (public domain) inside the file, no tiles, from the Mediterranean to the Bay of Bengal
+- **Photos in the folder of the site**: the photos of the records are looked for in `<SITE>/photos/charcoals/` of the data folder first, then in `<SITE>/photos/` (`foto` and `fotos` are accepted), then in the 📷 photo folder. The record keeps the name inside that folder, also with sub-folders. With `photos` there is no second folder to connect, and the window to choose a photo opens there. Records with photos in the common folder work as before
+
+### Notes
+- CSV schema unchanged (v1.7, 224 columns): a file saved by this version is identical, byte for byte, to the one saved by the previous one
+
+### Documentation
+- User guide S2 is still v1.7: the map and the folder `photos` are not in it yet either
+
+## [v0.12] - 2026-12-17
+
+### Added
+- **Reference collection photos** and **data folder renamed or moved** (already in the Saharo-Sindian module, v1.10): the photographs of the modern reference collection are read from `Ref_collection/charcoals/Eastern-Mediterranean/` in the data folder, one file per photo named `Genus_species_SEC_NN.jpg` with SEC = `TRV`, `TAN` or `RAD`. They appear in *Compare Taxa*, beside *det* (📷), in the reverse lookup, at the end of the key and in a viewer of the whole window (up to three taxa side by side, one section at a time, 100% on a click). The folder is only read. When the data folder is no longer where it was, the form takes the one that FLOAT remembers, or says *not found*
+- **Photos of the site fragments beside those of the reference collection**: the photos written in the records (*photo_trv*, *photo_tan*, *photo_rad*) of the open file, and of the files of determinations of every site of the data folder, are shown in the same places as the reference photos (Compare Taxa, 📷 beside *det*, reverse lookup, key, viewer). They are read from the photo folder (📷) and go under the identification that the record has now: when a fragment is identified again, its photos move by themselves; nothing is copied or renamed
+  - **always marked**: *COLLECTION* on a photo of the reference collection, site and number (e.g. *MGL 25*, with *cf.* when the identification has it) and a dashed frame on a fragment. A modern reference is certain, an identified fragment is an opinion: the two are never confused. In every list the collection comes first
+  - *All / Collection / Site fragments* choose what is shown (remembered by the browser)
+  - in the viewer, **one taxon** with both kinds of photos shows them side by side, collection on the left and site fragments on the right, also one section at a time and at 100%
+  - **morphological types** of the open file can be compared by their photos, too
+  - photos not shown are counted, with the reason: photo folder not connected, or file not found in it
+- A folder of the region with one or two wrong letters in its name is found all the same
+
+### Notes
+- Determinations with "/" and undetermined fragments are not listed under a taxon
+- CSV schema unchanged (v1.7, 224 columns): a file saved by this version is identical, byte for byte, to the one saved by the previous one
+
+### Documentation
+- User guide S2 is still v1.7: data folder, sample of the record, *Aa*, reference photos and photos of the site fragments are not in it yet
+
+## [v0.11] - 2026-12-15
+
+### Added
+- **The sample of the record, from the samplings**: with the data folder connected, *id samp.* is looked up in `SITE_samplings.csv` of the site (the file of the samples written by FLOAT). Trench, SU and context of a new record are those of the sample, and so is the channel when the sample type says it (HC, STR, C14, DS; a flotation sample is HF or LF and is chosen by hand). A line under the fields says which sample it is (type, unit, litres, date) and warns when the number is not in the samplings; when the form says something else than the samplings, it says so and offers *use the samplings*. What is typed by hand in trench, SU or context stays; with KEEP on *id samp.* the next record already has the sample and its unit. A record already in the file is never changed by itself: opening and browsing write nothing. The samplings are read again when the window comes back, so a sample added in FLOAT in the meantime is found. Without a data folder (a CSV opened by hand) nothing changes. CSV schema unchanged (v1.7, 224 columns)
+- **Vision and theme** (button *Aa* in the file bar), the same as in FLOAT: four visions (Standard; Sunlight, black on white with thicker lines and everything a little larger; Low vision, light on black, larger still, a legible font and a strong focus ring; Colour-blind, blue / ochre / crimson, with signs besides colour) and four themes of colours and font (Olive, Slate, Sand, Night). The choice is kept in the browser under the same keys as FLOAT, so the two forms look the same, and a change made in one arrives in the other at once. Reports, exported figures and charts keep their own colours: they are always on paper
+- Help bubbles for *Aa* and for the sample of the record
+
+### Changed
+- **Contrast**: every text of the page reaches at least 4.5:1 on its background (3:1 for large text) in every vision and theme. The green and the secondary text of the usual theme (Olive) are a little darker; the colours of the three sections (TRV, TAN, RAD), of family names and of the couplets of the key, before written as fixed colours, now follow the theme; buttons on a coloured band have a plain ground. One exception, in the Standard vision only, is what is dimmed on purpose as before (the features of a section not yet observed, the D of a feature not marked diagnostic): in the other visions they keep their full contrast and the section has a dashed frame instead
+- The text of a selected row (IAWA feature, row of the saturation panel, option of the report window) takes the colour of the selection
+- The keyboard focus is always visible; figures are aligned in columns
+
+### Documentation
+- Data dictionary S1 unchanged (CSV schema v1.7). User guide S2 is still v1.7: the data folder (v1.8), the sample of the record and the button *Aa* are not in it yet
+
+## [v0.10] - 2026-12-09
+
+### Added
+- **Data folder** (📁 in the file bar): the folder of the project, with one subfolder per site that holds the file of its determinations, `SITE_determinations.csv` (e.g. `MGL/MGL_determinations.csv`). It is chosen once and remembered by the browser, like the photo folder: it connects by itself when the permission is already granted, otherwise at the first click on the page. A **Site** menu next to it lists the site subfolders and opens the file of the chosen site; a site without the file gets a new one, after asking. New records take the site of the file in the *site* field; saving a record of another site into it asks first. When the file is opened, records of another site are reported
+- **Opening on a site from a link**: the address `…html#site=MGL` opens `MGL/MGL_determinations.csv` of the data folder by itself (a missing file is created with the header); changing the address while the form is open switches file, after asking if the form has unsaved changes. The DETERMINATIONS links of FLOAT use it. If the data folder was already chosen in FLOAT in the same browser, AnthracoForm uses it without asking again
+- Help bubbles for the data folder and the site menu
+
+### Changed
+- **Saving keeps the format of the open CSV**: separator (`;` of Excel or `,`) and BOM are the ones of the file. Before, every save rewrote the file with `,` and without BOM, so a CSV kept with `;` for Excel changed format at the first save. New files are written with `,` and without BOM, as before. CSV schema unchanged (v1.7, 224 columns)
+
+### Fixed
+- The time of the last save shown in the file bar is cleared when another file of the data folder is opened (it showed the save of the previous file)
+
+## [v0.9] - 2026-12-03
+
+### Added
+- **Required fields**: id_samp, site, SU, wood type, channel, fraction, fracture type, family and eco. When a record is saved with one of them empty, the empty boxes turn red and the record is not saved until they are filled (no message: only the red boxes). When an existing record is opened, its empty required fields are shown in red as well, so incomplete records in older CSV files are easy to spot; browsing with the arrows is not blocked. A red box turns back to normal as soon as it is filled. The identification (det) is not required
+- **Morphological types in the curves**: a type (menu *morphological type*, type_1 … type_20) given to a genus-level identification (*Genus* sp. or *Genus* cf. *species*) counts as a taxon of its own in the curves and in the number of taxa (*Tamarix* type_1, *Tamarix* type_2), and absorbs *Genus* sp. as a species would. A type without a certain genus (empty identification, undetermined, cf. *Genus*, A/B) stays out. When a type is resolved, the curves are recalculated
+
+### Changed
+- **cf. in the curves**: the curves count the rank that is certain. *Genus* cf. *species* now counts as *Genus* sp. (the genus is certain, the species is not) and follows the rule for genus-level identifications: it adds a taxon only if the genus is not yet represented. Before, every identification with cf. stayed out of the curves, so a file determined with cautious cf. had almost empty curves (SIS T36: 1 fragment on the curves out of 1288 HF+LF; now 1069). cf. *Genus*, A/B and undetermined stay out as before. The CDC seed and the number of taxa of the Richness tab and of the whole-assemblage report use the same count. **Abundances and diversity indices** (Richness bars, Simpson tab, taxa table, taxa × SU matrix, SU table and indices of the whole-assemblage report) use the same categories: a genus-level identification (*Genus* sp. or *Genus* cf. *species*) joins the species or morphological type of its genus when the SU (or the assemblage, in the report tables) has only one, and is a category of its own otherwise; cf. *Genus* and A/B are left out. Each bar or row shows how many of its fragments were recorded otherwise (e.g. «incl. *Tamarix* cf. *aphylla* 3»). Before, every identification as written was a category of its own, so *Tamarix* sp., *Tamarix* cf. *aphylla* and *Tamarix aphylla* counted as three
+- **tipo → type**: the morphological type columns are renamed `type`, `type_desc`, `type_resolved` (before `tipo`, `tipo_desc`, `tipo_resolved`) and the values `type_1` … `type_20` (before `tipo_1` … `tipo_20`). CSV files written before are converted when opened and rewritten with the new names at the first save; the type descriptions stored by the browser are converted too. CSV schema v1.7 (224 columns, same order)
+- Type descriptions: when a CSV is opened, the descriptions offered for each type are taken from that file (before, the browser kept those of the last files opened, so a type of one site could show the description of the same number in another site)
+- User guide: S2 v1.7 (required fields; undetermined fills in family and eco; cf. and morphological types in the curves; type columns). Data dictionary S1 v1.7 (type columns). Protocol S3: burials and cf. in the curves
+
+### Fixed
+- Undetermined button: ticking it now writes `undetermined` also in family and eco (before they stayed empty, so undetermined fragments had empty family and eco in the CSV); unticking it recomputes family and eco from the identification field
+- Family and eco are now filled in also for identifications that start with cf. (cf. *Tamarix* → Tamaricaceae), from the genus
+- Undetermined button: unticking it now gives back the identification typed before (the button sits inside the label of the det field, so each click reached it twice and the previous identification was lost)
+- id_det of a new record: after a CSV was opened, the first new record skipped a number (last + 2); it is now always the highest id_det of the file + 1
+
 ## [v0.8] - 2026-12-01
 
 ### Added

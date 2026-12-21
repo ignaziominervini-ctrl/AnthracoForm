@@ -1,0 +1,20 @@
+id_samp,site_code,year,trench,su,context,type_samp,vol_samp,date_samp,operator_samp,action,interpretation,description_samp_fieldwork,note_samp,flotation_date,operator_flotation
+1,DEMO3,2025,1,101,-,VOL,10,2025-02-27,Anna,deposit,levelling fill,dark silt with burnt clay,-,2025-03-03,Anna
+2,DEMO3,2025,1,102,-,VOL,20,2025-02-28,Luca,deposit,occupation floor,grey ashy silt with charcoal,-,2025-03-03,Anna
+3,DEMO3,2025,1,103,-,VOL,20,2025-02-24,"Anna, Luca",deposit,collapse,brown compact silt,-,2025-02-25,Luca
+4,DEMO3,2025,1,103,-,HC,-,2025-02-13,Anna,deposit,occupation floor,brown compact silt,-,-,-
+5,DEMO3,2025,1,104,-,VOL,20,2025-02-11,"Anna, Luca",deposit,dump,dark silt with burnt clay,-,2025-02-16,Anna
+6,DEMO3,2026,1,105,-,VOL,40,2026-02-14,Luca,deposit,dump,grey ashy silt with charcoal,-,2026-02-17,Anna
+7,DEMO3,2026,1,106,-,VOL,20,2026-02-06,"Anna, Luca",deposit,levelling fill,grey ashy silt with charcoal,-,2026-02-08,Luca
+8,DEMO3,2026,1,106,-,HC,-,2026-02-15,Luca,deposit,collapse,grey ashy silt with charcoal,-,-,-
+9,DEMO3,2026,1,106,-,HC,-,2026-02-20,Anna,deposit,occupation floor,grey ashy silt with charcoal,-,-,-
+10,DEMO3,2026,1,107,-,VOL,20,2026-02-07,"Anna, Luca",deposit,dump,"loose sandy silt, some ash",-,2026-02-13,Anna
+11,DEMO3,2026,1,107,-,HC,-,2026-02-19,Luca,deposit,collapse,brown compact silt,-,-,-
+12,DEMO3,2026,1,108,-,VOL,20,2026-02-16,Luca,deposit,levelling fill,brown compact silt,-,2026-02-19,Anna
+13,DEMO3,2026,1,108,-,HC,-,2026-02-15,"Anna, Luca",deposit,dump,brown compact silt,-,-,-
+14,DEMO3,2025,1,102,1,STR,5,2025-02-23,Anna,deposit,hearth,"fill of a small hearth, much charcoal",-,2025-02-28,Anna
+15,DEMO3,2026,1,107,fireplace,STR,8,2026-02-09,"Anna, Luca",deposit,fireplace,ash and charcoal of a fireplace,-,2026-02-11,Anna
+16,DEMO3,2025,1,102,-,C14,-,2025-02-19,"Anna, Luca",deposit,occupation floor,single fragment picked for dating,-,-,-
+17,DEMO3,2026,1,105,-,C14,-,2026-02-17,Luca,deposit,dump,single fragment picked for dating,-,-,-
+18,DEMO3,2026,1,107,-,C14,-,2026-02-16,Anna,deposit,occupation floor,single fragment picked for dating,-,-,-
+19,DEMO3,2026,1,105,-,DS,-,2026-02-14,Anna,deposit,occupation floor,"dry sieving, 4 mm mesh",-,-,-
