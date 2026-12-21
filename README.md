@@ -21,8 +21,8 @@ protocol it was made with.
 
 | Version | Folder | Reference taxa | Status |
 |---|---|---|---|
-| Saharo-Sindian (Sindh) | [`Saharo-Sindian/`](Saharo-Sindian) | Indus plain and Thar, angiosperms, 25 taxa | v1.15 |
-| Eastern Mediterranean (Lebanon) | [`Eastern-Mediterranean/`](Eastern-Mediterranean) | gymnosperms + angiosperms, 93 taxa | v0.16 (pre-release) |
+| Saharo-Sindian (Sindh) | [`Saharo-Sindian/`](Saharo-Sindian) | Indus plain and Thar, angiosperms, 25 taxa | v1.15.1 |
+| Eastern Mediterranean (Lebanon) | [`Eastern-Mediterranean/`](Eastern-Mediterranean) | gymnosperms + angiosperms, 93 taxa | v0.16.1 (pre-release) |
 
 Module names follow floristic regions (Loidi & Vynokurov 2024, *Mediterranean Botany*
 45(2): e92333); the place in brackets is where the reference collection was made.

@@ -19,7 +19,7 @@
      ============================================================ -->
 <title>AnthracoForm – Eastern Mediterranean (Lebanon)</title>
 <script>
-// AnthracoForm – Eastern Mediterranean (Lebanon) module, v0.16 (version history: CHANGELOG.md)
+// AnthracoForm – Eastern Mediterranean (Lebanon) module, v0.16.1 (version history: CHANGELOG.md)
 const REGION={
   name:'Eastern Mediterranean (Lebanon)',
   woodType:'g', // wood type of a new record: 'a' angiosperm, 'g' gymnosperm
@@ -5698,9 +5698,7 @@ function protoParse(s){
   return r.p?{p:r.p}:{err:r.err};
 }
 function protoTabName(k){
-  const p=protoSlots[k];if(!p) return 'Custom '+k.slice(1);
-  const twins=PROTO_SLOTS.filter(x=>protoSlots[x]&&protoSlots[x].name===p.name);
-  return twins.length>1?`${p.name} (${twins.indexOf(k)+1})`:p.name;
+  return 'Custom '+k.slice(1);   // always Custom 1-3 (v1.15.1 / v0.16.1), the name is in the tooltip and in the window
 }
 const protoSame=(a,b)=>!!a&&!!b&&protoStamp({...a,id:'x'})===protoStamp({...b,id:'x'});
 
@@ -5924,14 +5922,14 @@ function protoLive(){
   PROTO=r.p;protoUseSave();applyProtocol();
   document.getElementById('pr-sum').textContent=protoSummary(r.p);
   const sn=document.getElementById('pr-srcname');if(sn) sn.textContent=r.p.name;
-  const t=document.querySelector(`.proto-use button[data-id="${id}"]`);if(t) t.textContent=protoTabName(id);
+  const t=document.querySelector(`.proto-use button[data-id="${id}"]`);if(t){t.textContent=protoTabName(id);t.title=r.p.name+' (Custom '+id.slice(1)+')';}
   return r;
 }
 function renderProto(){
   const id=protoView,cu=id!=='AF',d=cu?protoSlots[id]:PROTO_DEFAULT,dis=cu?'':' disabled';
   const fr=protoFractions(d);
   const chk=(cid,vals,on)=>`<div class="proto-chk" id="${cid}">`+vals.map(([v,l])=>`<label><input type="checkbox" value="${v}"${on.includes(v)?' checked':''}${dis} onchange="protoLive()">${escH(l)}</label>`).join('')+'</div>';
-  const tab=(k,l)=>`<button data-id="${k}" class="${k===id?'on':''}${k!=='AF'&&!protoSlots[k]?' empty':''}" onclick="protoUse('${k}')" title="${k==='AF'?'Official protocol (S3)':protoSlots[k]?'Custom '+k.slice(1):'Custom '+k.slice(1)+': empty, click to start from the AnthracoForm values'}">${escH(l)}</button>`;
+  const tab=(k,l)=>`<button data-id="${k}" class="${k===id?'on':''}${k!=='AF'&&!protoSlots[k]?' empty':''}" onclick="protoUse('${k}')" title="${k==='AF'?'Official protocol (S3)':protoSlots[k]?escH(protoSlots[k].name)+' (Custom '+k.slice(1)+')':'Custom '+k.slice(1)+': empty, click to start from the AnthracoForm values'}">${escH(l)}</button>`;
   const nRec=records.filter(r=>String(r.protocol||'').trim()===protoStamp(d)).length;
   document.getElementById('proto-body').innerHTML=
     `<div class="proto-use" style="display:flex;margin-bottom:10px">${tab('AF','AnthracoForm')}${PROTO_SLOTS.map(k=>tab(k,protoSlots[k]?protoTabName(k):'Custom '+k.slice(1)+' +')).join('')}</div>`
@@ -5966,7 +5964,7 @@ function lnRefresh(){
   document.getElementById('ln-data-st').innerHTML=has?st(true,`${escH(fname)} — ${records.length} record${records.length===1?'':'s'}`):st(false,'no file yet');
   // 2 protocol
   const tabs=[['AF','AnthracoForm'],...PROTO_SLOTS.filter(k=>protoSlots[k]).map(k=>[k,protoTabName(k)])];
-  document.getElementById('ln-proto').innerHTML=tabs.map(([k,l])=>`<button class="${PROTO.id===k?'on':''}" onclick="protoUse('${k}');lnRefresh()">${escH(l)}</button>`).join('')
+  document.getElementById('ln-proto').innerHTML=tabs.map(([k,l])=>`<button class="${PROTO.id===k?'on':''}" onclick="protoUse('${k}');lnRefresh()"${k!=='AF'&&protoSlots[k]?` title="${escH(protoSlots[k].name)}"`:''}>${escH(l)}</button>`).join('')
     +`<button class="ln-edit" onclick="openProtoModal()" title="See, change or add a protocol (up to three custom ones)">⚙ edit…</button>`;
   document.getElementById('ln-proto-st').textContent=protoSummary();
   // 3 folders

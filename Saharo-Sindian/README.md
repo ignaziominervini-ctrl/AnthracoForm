@@ -96,7 +96,7 @@ photographs of *Tamarix aphylla* (reference collection and one archaeological fr
 If you use AnthracoForm in your research, please cite it as:
 
 > Minervini, I. (2026). *AnthracoForm: Offline single-file tool for anthracological
-> determination and analysis* (v1.15). Zenodo.
+> determination and analysis* (v1.15.1). Zenodo.
 > https://doi.org/10.5281/zenodo.20487673
 
 ## Authors

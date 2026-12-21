@@ -3,6 +3,14 @@
 All notable changes to AnthracoForm are documented here.
 This project follows simple incremental versioning (v1.0, v1.1, ...).
 
+## [v1.15.1] - 2026-12-21
+
+### Changed
+- The tabs of the custom protocols always read *Custom 1*, *Custom 2*, *Custom 3*, in the window of the protocols and on the start screen. The name of a protocol is written in the window and appears as a tooltip on its tab. Before, a tab showed the name, and two places with the same name (for instance after opening a file saved with another version of a protocol of that name) read *Name (1)*, *Name (2)*
+
+### Notes
+- Nothing else changes: CSV schema v1.8 (225 columns); a file saved by v1.15.1 is identical, byte for byte, to one saved by v1.15. User guide S2 v1.15.1: section 3.7 and its figure
+
 ## [v1.15] - 2026-12-21
 
 ### Added

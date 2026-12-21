@@ -92,7 +92,7 @@ photographs of *Tamarix aphylla* (reference collection and one archaeological fr
 If you use AnthracoForm – Eastern Mediterranean (Lebanon) in your research, please cite it as:
 
 > Minervini, I. (2026). *AnthracoForm – Eastern Mediterranean (Lebanon): Offline
-> single-file tool for anthracological determination and analysis* (v0.16).
+> single-file tool for anthracological determination and analysis* (v0.16.1).
 > Zenodo. https://doi.org/10.5281/zenodo.20487673
 
 ## Authors
